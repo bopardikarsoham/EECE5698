@@ -8,6 +8,13 @@ the bitstreams are attached to the repository's `final` release:
 https://github.com/bopardikarsoham/EECE5698/releases/tag/final. Step-by-step commands are in
 the folder's `README.md`.
 
+**Slides:** `Bopardikar_Final_Presentation.pptx` in the same folder,
+https://github.com/bopardikarsoham/EECE5698/blob/final-report/final%20report/Bopardikar_Final_Presentation.pptx.
+The talk follows this report in short form: background for non-specialists, the two
+designs, results (correctness, speed, a CPU comparison, chip area, d = 11), lessons and
+future work; its backup slides hold the d = 7 build story, accuracy and the comparison
+with published decoders. All numbers in the slides come from this report.
+
 **Status: done.** Both designs run on the U280 and every planned result is in this report.
 What remains this term is the demo; section 7 lists what I would do with more time.
 
