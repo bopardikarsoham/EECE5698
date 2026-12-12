@@ -1,0 +1,16 @@
+design,family,graph,max_d,clock_mhz,timing,lut,lut_pct,lut_as_mem,reg,reg_pct,bram36,bram_pct,uram,dsp,run_on_card,source
+v2,sequential,loaded at run time,11,300,met (WNS +0.006),10526,0.89,1249,12002,,96,,0,4,yes,results/hw/resources.csv
+v3,sequential,loaded at run time,11,300,met (WNS +0.014),10024,0.85,1274,11377,,107,,0,4,yes,results/hw/resources.csv
+v4,sequential,loaded at run time,11,300,met (WNS +0.001),10468,0.89,1324,11716,,108,,1,6,yes,results/hw/resources.csv
+v6,sequential,loaded at run time,11,300,met (WNS +0.007),12104,1.03,1311,13551,0.56,114,6.27,1,6,yes,results/hw/bit_v6_v9c/v6_bit/reports/impl_1_kernel_util_routed.rpt
+v9c,sequential,loaded at run time,11,300,met (WNS +0.016),22033,1.87,2155,18214,0.75,208,11.43,1,6,yes,results/hw/bit_v6_v9c/v9c_bit/reports/impl_1_kernel_util_routed.rpt
+v9c_350,sequential,loaded at run time,11,348.5,asked 350; v++ lowered to 348.5,21930,1.86,2271,19230,0.79,208,11.43,1,6,yes,results/hw/bit_v6_v9c/v9c_350/reports/impl_1_kernel_util_routed.rpt
+v9c_big,sequential,loaded at run time,17,223.8,asked 300; v++ lowered to 223.8,22559,1.91,1498,18528,0.76,691,37.99,0,6,yes,results/hw/bit_v6_v9c/v9c_big/reports/impl_1_kernel_util_routed.rpt
+par_d3,parallel,wired in (d=3),3,300,met (WNS +0.003),10739,0.91,660,5615,0.23,2,0.11,0,0,yes,results/hw/par_d3/reports/impl_1_kernel_util_routed.rpt
+par_d3b,parallel,wired in (d=3),3,346.5,asked 350; v++ lowered to 346.5,10465,0.88,660,5601,0.23,2,0.11,0,0,yes,results/hw/par_d3b/reports/impl_1_kernel_util_routed.rpt
+par_d5,parallel,wired in (d=5),5,213.7,asked 300; v++ lowered to 213.7,52628,4.45,750,18435,0.75,4,0.22,0,0,yes,results/hw/par_d5/reports/impl_1_kernel_util_routed.rpt
+par_d5c250,parallel,wired in (d=5),5,250,met,52456,4.44,750,18393,0.75,4,0.22,0,0,yes,results/hw/par_d5c250/reports/impl_1_kernel_util_routed.rpt
+par_d5c275,parallel,wired in (d=5),5,250.6,asked 275; v++ lowered to 250.6,53454,4.52,750,18393,0.75,4,0.22,0,0,no,results/hw/par_d5c275/reports/impl_1_kernel_util_routed.rpt
+par_d3p003,parallel,"wired in (d=3, p=0.003)",3,300,met (313.1 achievable),10437,0.88,660,5600,0.23,2,0.11,0,0,yes,results/hw/par_d3p003/reports/impl_1_kernel_util_routed.rpt
+par_d7,parallel,"wired in (d=7, p=0.003)",7,133.4,asked 250; v++ lowered to 133.4,105926,8.96,969,41529,1.70,2,0.11,0,0,yes,results/hw/par_d7/impl_1_kernel_util_routed.rpt
+par_d11r2,parallel,"wired in (d=11 window of 2 rounds, p=0.003)",11,250,asked 250; met,61616,5.21,873,27174,1.11,6,0.33,0,0,yes,results/hw/par_d11r2/impl_1_kernel_util_routed.rpt

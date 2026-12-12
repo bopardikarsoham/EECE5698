@@ -1,0 +1,241 @@
+<ENTRY>
+{
+ "thisFile": "/users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo.compile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sat Dec  5 16:27:09 2026",
+ "timestampMillis": "1796513229533",
+ "buildStep": {
+  "cmdId": "76457d72-2025-4c16-9a4e-b5293dfe1590",
+  "name": "v++",
+  "logFile": "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_d3p003.steps.log",
+  "commandLine": "/fpga/Xilinx/Vitis/2023.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -t hw --platform /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm -k par_decoder --kernel_frequency 300 -D PAR_FUSED -I src/par --compile -o build/par_d3p003.xo src/par/par_decoder.cpp ",
+  "args": [
+   "-t",
+   "hw",
+   "--platform",
+   "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+   "-k",
+   "par_decoder",
+   "--kernel_frequency",
+   "300",
+   "-D",
+   "PAR_FUSED",
+   "-I",
+   "src/par",
+   "--compile",
+   "-o",
+   "build/par_d3p003.xo",
+   "src/par/par_decoder.cpp"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d3p003"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Dec  5 16:27:09 2026",
+ "timestampMillis": "1796513229533",
+ "status": {
+  "cmdId": "76457d72-2025-4c16-9a4e-b5293dfe1590",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sat Dec  5 16:27:13 2026",
+ "timestampMillis": "1796513233461",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+  "hardwareDsa": "",
+  "platformDirectory": "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "par_decoder",
+     "file": "/users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/users/sohamb1/qec_runs/par_d3p003/src/par/par_decoder.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2023.1. SW Build 3860322 on 2023-05-04-06:32:48"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sat Dec  5 16:27:13 2026",
+ "timestampMillis": "1796513233475",
+ "buildStep": {
+  "cmdId": "4629fe05-8e72-485f-823a-10e1b8f8b2cb",
+  "name": "vitis_hls",
+  "logFile": "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/vitis_hls.log",
+  "commandLine": "vitis_hls -f /users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/par_decoder.tcl -messageDb vitis_hls.pb",
+  "args": [
+   "vitis_hls",
+   "-f",
+   "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/par_decoder.tcl",
+   "-messageDb",
+   "vitis_hls.pb"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d3p003"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Dec  5 16:27:13 2026",
+ "timestampMillis": "1796513233475",
+ "status": {
+  "cmdId": "4629fe05-8e72-485f-823a-10e1b8f8b2cb",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411686",
+ "status": {
+  "cmdId": "4629fe05-8e72-485f-823a-10e1b8f8b2cb",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411783",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/par_decoder/solution/.autopilot/db/par_decoder.design.xml",
+  "name": "par_decoder",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_REPORT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411784",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/par_decoder/solution/.autopilot/db/.message_syn.xml",
+  "name": "par_decoder",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_DRC_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411785",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003/hls_reports/par_decoder_csynth.rpt",
+  "name": "par_decoder",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411785",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/par_decoder/solution/syn/report/par_decoder_csynth.xml",
+  "name": "par_decoder",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:11 2026",
+ "timestampMillis": "1796513411789",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003/system_estimate_par_d3p003.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Dec  5 16:30:12 2026",
+ "timestampMillis": "1796513412217",
+ "status": {
+  "cmdId": "76457d72-2025-4c16-9a4e-b5293dfe1590",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:12 2026",
+ "timestampMillis": "1796513412384",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003/v++_compile_par_d3p003_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Dec  5 16:30:12 2026",
+ "timestampMillis": "1796513412385",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d3p003/_x/v++_compile_par_d3p003_guidance.pb3",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

@@ -1,0 +1,1783 @@
+<ENTRY>
+{
+ "thisFile": "/users/sohamb1/qec_runs/par_d5b/build/par_d5b.xclbin.link_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Nov 22 19:24:45 2026",
+ "timestampMillis": "1795400685664",
+ "buildStep": {
+  "cmdId": "0e176890-d817-4f2e-985b-8ef676809adf",
+  "name": "v++",
+  "logFile": "/users/sohamb1/qec_runs/par_d5b/_x/link/link.steps.log",
+  "commandLine": "/fpga/Xilinx/Vitis/2023.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -t hw --platform /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 300 --link build/par_d5b.xo -o build/par_d5b.xclbin ",
+  "args": [
+   "-t",
+   "hw",
+   "--platform",
+   "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+   "--kernel_frequency",
+   "300",
+   "--link",
+   "build/par_d5b.xo",
+   "-o",
+   "build/par_d5b.xclbin"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:24:45 2026",
+ "timestampMillis": "1795400685664",
+ "status": {
+  "cmdId": "0e176890-d817-4f2e-985b-8ef676809adf",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sun Nov 22 19:24:50 2026",
+ "timestampMillis": "1795400690464",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+  "hardwareDsa": "",
+  "platformDirectory": "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_LINK",
+  "target": "TT_HW",
+  "binaryContainer": {
+   "base": {
+    "type": "BT_UKNOWN",
+    "name": "par_d5b",
+    "file": "/users/sohamb1/qec_runs/par_d5b/build/par_d5b.xclbin",
+    "reports": [],
+    "uuid": ""
+   },
+   "kernels": []
+  },
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "par_decoder",
+     "file": "/users/sohamb1/qec_runs/par_d5b/build/par_d5b.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/users/sohamb1/qec_runs/par_d5b/_x/link/int/xo/par_decoder/par_decoder/cpu_sources/par_decoder.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [
+     "par_decoder_1"
+    ],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2023.1. SW Build 3860322 on 2023-05-04-06:32:48"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Nov 22 19:24:50 2026",
+ "timestampMillis": "1795400690603",
+ "buildStep": {
+  "cmdId": "77747b74-2633-4748-92a0-3c8df8444f4f",
+  "name": "system_link",
+  "logFile": "",
+  "commandLine": "system_link --xo /users/sohamb1/qec_runs/par_d5b/build/par_d5b.xo --xpfm /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --target hw --output_dir /users/sohamb1/qec_runs/par_d5b/_x/link/int --temp_dir /users/sohamb1/qec_runs/par_d5b/_x/link/sys_link",
+  "args": [
+   "--xo",
+   "/users/sohamb1/qec_runs/par_d5b/build/par_d5b.xo",
+   "--xpfm",
+   "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+   "--target",
+   "hw",
+   "--output_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int",
+   "--temp_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/sys_link"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:24:50 2026",
+ "timestampMillis": "1795400690604",
+ "status": {
+  "cmdId": "77747b74-2633-4748-92a0-3c8df8444f4f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:09 2026",
+ "timestampMillis": "1795400709639",
+ "status": {
+  "cmdId": "77747b74-2633-4748-92a0-3c8df8444f4f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Nov 22 19:25:09 2026",
+ "timestampMillis": "1795400709644",
+ "buildStep": {
+  "cmdId": "a63cb8cc-d484-46dc-b604-19341dc87a3f",
+  "name": "cf2sw",
+  "logFile": "",
+  "commandLine": "cf2sw -sdsl /users/sohamb1/qec_runs/par_d5b/_x/link/int/sdsl.dat -rtd /users/sohamb1/qec_runs/par_d5b/_x/link/int/cf2sw.rtd -nofilter /users/sohamb1/qec_runs/par_d5b/_x/link/int/cf2sw_full.rtd -xclbin /users/sohamb1/qec_runs/par_d5b/_x/link/int/xclbin_orig.xml -o /users/sohamb1/qec_runs/par_d5b/_x/link/int/xclbin_orig.1.xml",
+  "args": [
+   "-sdsl",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/sdsl.dat",
+   "-rtd",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/cf2sw.rtd",
+   "-nofilter",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/cf2sw_full.rtd",
+   "-xclbin",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/xclbin_orig.xml",
+   "-o",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/xclbin_orig.1.xml"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:09 2026",
+ "timestampMillis": "1795400709645",
+ "status": {
+  "cmdId": "a63cb8cc-d484-46dc-b604-19341dc87a3f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:13 2026",
+ "timestampMillis": "1795400713952",
+ "status": {
+  "cmdId": "a63cb8cc-d484-46dc-b604-19341dc87a3f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Nov 22 19:25:13 2026",
+ "timestampMillis": "1795400713954",
+ "buildStep": {
+  "cmdId": "5f997c10-3d2a-46d7-bf5c-72a486ff9ee9",
+  "name": "rtd2_system_diagram",
+  "logFile": "",
+  "commandLine": "rtd2SystemDiagram",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:13 2026",
+ "timestampMillis": "1795400713954",
+ "status": {
+  "cmdId": "5f997c10-3d2a-46d7-bf5c-72a486ff9ee9",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Nov 22 19:25:14 2026",
+ "timestampMillis": "1795400714231",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/link/int/systemDiagramModel.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:14 2026",
+ "timestampMillis": "1795400714232",
+ "status": {
+  "cmdId": "5f997c10-3d2a-46d7-bf5c-72a486ff9ee9",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Nov 22 19:25:14 2026",
+ "timestampMillis": "1795400714235",
+ "buildStep": {
+  "cmdId": "921a9531-147e-475c-9517-7399a65bc521",
+  "name": "vpl",
+  "logFile": "",
+  "commandLine": "vpl -t hw -f /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 300 --remote_ip_cache /users/sohamb1/qec_runs/par_d5b/.ipcache --output_dir /users/sohamb1/qec_runs/par_d5b/_x/link/int --log_dir /users/sohamb1/qec_runs/par_d5b/_x/logs/link --report_dir /users/sohamb1/qec_runs/par_d5b/_x/reports/link --config /users/sohamb1/qec_runs/par_d5b/_x/link/int/vplConfig.ini -k /users/sohamb1/qec_runs/par_d5b/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /users/sohamb1/qec_runs/par_d5b/_x/link --no-info --iprepo /users/sohamb1/qec_runs/par_d5b/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0 --messageDb /users/sohamb1/qec_runs/par_d5b/_x/link/run_link/vpl.pb /users/sohamb1/qec_runs/par_d5b/_x/link/int/dr.bd.tcl",
+  "args": [
+   "-t",
+   "hw",
+   "-f",
+   "/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm",
+   "--kernel_frequency",
+   "300",
+   "--remote_ip_cache",
+   "/users/sohamb1/qec_runs/par_d5b/.ipcache",
+   "--output_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int",
+   "--log_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/logs/link",
+   "--report_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/reports/link",
+   "--config",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/vplConfig.ini",
+   "-k",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/kernel_info.dat",
+   "--webtalk_flag",
+   "Vitis",
+   "--temp_dir",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link",
+   "--no-info",
+   "--iprepo",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0",
+   "--messageDb",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/run_link/vpl.pb",
+   "/users/sohamb1/qec_runs/par_d5b/_x/link/int/dr.bd.tcl"
+  ],
+  "iniFiles": [
+   {
+    "path": "/users/sohamb1/qec_runs/par_d5b/_x/link/int/vplConfig.ini",
+    "content": "[advanced]\nmisc=report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\nmisc=report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\nparam=compiler.enablePerformanceTrace=1\nparam=compiler.vppCurrentWorkingDir=/users/sohamb1/qec_runs/par_d5b\nmisc=BinaryName=par_d5b\n\n[connectivity]\nnk=par_decoder:1:par_decoder_1\n\n[vivado]\nprop=run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\n\n"
+   }
+  ],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:14 2026",
+ "timestampMillis": "1795400714236",
+ "status": {
+  "cmdId": "921a9531-147e-475c-9517-7399a65bc521",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Nov 22 19:25:15 2026",
+ "timestampMillis": "1795400715550",
+ "buildStep": {
+  "cmdId": "4fee5903-6aac-422e-9b7e-095feac30e9c",
+  "name": "vpl",
+  "logFile": "/users/sohamb1/qec_runs/par_d5b/_x/link/link.steps.log",
+  "commandLine": "/fpga/Xilinx/Vitis/2023.1/bin/unwrapped/lnx64.o/vpl -t hw -f /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 300 --remote_ip_cache /users/sohamb1/qec_runs/par_d5b/.ipcache --output_dir /users/sohamb1/qec_runs/par_d5b/_x/link/int --log_dir /users/sohamb1/qec_runs/par_d5b/_x/logs/link --report_dir /users/sohamb1/qec_runs/par_d5b/_x/reports/link --config /users/sohamb1/qec_runs/par_d5b/_x/link/int/vplConfig.ini -k /users/sohamb1/qec_runs/par_d5b/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /users/sohamb1/qec_runs/par_d5b/_x/link --no-info --iprepo /users/sohamb1/qec_runs/par_d5b/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0 --messageDb /users/sohamb1/qec_runs/par_d5b/_x/link/run_link/vpl.pb /users/sohamb1/qec_runs/par_d5b/_x/link/int/dr.bd.tcl ",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:15 2026",
+ "timestampMillis": "1795400715550",
+ "status": {
+  "cmdId": "4fee5903-6aac-422e-9b7e-095feac30e9c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_VivadoProject",
+ "dateTimestamp": "Sun Nov 22 19:25:20 2026",
+ "timestampMillis": "1795400720040",
+ "vivadoProject": {
+  "openDir": "/users/sohamb1/qec_runs/par_d5b/_x/link/vivado/vpl",
+  "openScript": "openprj.tcl",
+  "relativeProject": "prj/prj.xpr"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Nov 22 19:25:20 2026",
+ "timestampMillis": "1795400720041",
+ "buildStep": {
+  "cmdId": "77421e18-9106-4f99-8175-d9a01f771ccb",
+  "name": "vivado",
+  "logFile": "/users/sohamb1/qec_runs/par_d5b/_x/link/vivado/vpl/vivado.log",
+  "commandLine": "vivado -log vivado.log -applog -m64 -messageDb vivado.pb -mode batch -source vpl.tcl -notrace",
+  "args": [
+   "-log",
+   "vivado.log",
+   "-applog",
+   " -m64",
+   "-messageDb",
+   "vivado.pb",
+   "-mode",
+   "batch",
+   "-source",
+   "vpl.tcl",
+   "-notrace"
+  ],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 19:25:20 2026",
+ "timestampMillis": "1795400720041",
+ "status": {
+  "cmdId": "77421e18-9106-4f99-8175-d9a01f771ccb",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Nov 22 19:26:10 2026",
+ "timestampMillis": "1795400770514",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/link/int/automation_summary_update_bd.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "VITIS_DESIGN_FLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Nov 22 20:06:00 2026",
+ "timestampMillis": "1795403160037",
+ "buildStep": {
+  "cmdId": "448d3948-84ae-44c5-a398-0659303b1f5f",
+  "name": "vivado.impl",
+  "logFile": "",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b/_x/link/vivado/vpl"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 20:06:00 2026",
+ "timestampMillis": "1795403160038",
+ "status": {
+  "cmdId": "448d3948-84ae-44c5-a398-0659303b1f5f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Nov 22 20:06:00 2026",
+ "timestampMillis": "1795403160038",
+ "buildStep": {
+  "cmdId": "91e7a4d7-7d28-4923-afa9-3e20bf41efc1",
+  "name": "vivado.impl.impl_1",
+  "logFile": "/users/sohamb1/qec_runs/par_d5b/_x/link/vivado/vpl/prj/prj.runs/impl_1/runme.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/users/sohamb1/qec_runs/par_d5b/_x/link/vivado/vpl/prj/prj.runs/impl_1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Nov 22 20:06:00 2026",
+ "timestampMillis": "1795403160038",
+ "status": {
+  "cmdId": "91e7a4d7-7d28-4923-afa9-3e20bf41efc1",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548270",
+ "status": {
+  "cmdId": "77421e18-9106-4f99-8175-d9a01f771ccb",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548843",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_full_util_synthed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548844",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_kernel_util_synthed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548845",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_kernel_util_placed.xutil",
+  "name": "",
+  "fileType": "XUTIL",
+  "reportType": "KERNEL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548846",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_full_util_placed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548846",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_kernel_util_synthed.xutil",
+  "name": "",
+  "fileType": "XUTIL",
+  "reportType": "KERNEL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548847",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_slr_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548847",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_full_util_synthed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548848",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_slr_util_placed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548849",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_kernel_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548849",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/imp/impl_1_full_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548867",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_freerun_slr1_0_synth_1_ulp_proc_sys_reset_freerun_slr1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548868",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel_slr2_0_synth_1_ulp_proc_sys_reset_kernel_slr2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548868",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_freerun_slr2_0_synth_1_ulp_proc_sys_reset_freerun_slr2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548869",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel2_slr0_0_synth_1_ulp_proc_sys_reset_kernel2_slr0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548869",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_ulp_ucs_0_synth_1_ulp_ulp_ucs_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548870",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_axi_vip_data_0_synth_1_ulp_axi_vip_data_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548871",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_ctrl_slr0_0_synth_1_ulp_proc_sys_reset_ctrl_slr0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548871",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_ctrl_slr2_0_synth_1_ulp_proc_sys_reset_ctrl_slr2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548872",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_ctrl_slr1_0_synth_1_ulp_proc_sys_reset_ctrl_slr1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548872",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel_slr1_0_synth_1_ulp_proc_sys_reset_kernel_slr1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548873",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel_slr0_0_synth_1_ulp_proc_sys_reset_kernel_slr0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548874",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_ulp_cmp_0_synth_1_ulp_ulp_cmp_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548874",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_regslice_control_userpf_1_synth_1_ulp_regslice_control_userpf_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548875",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_axi_gpio_null_2_synth_1_ulp_axi_gpio_null_2_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548875",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_hmss_0_0_synth_1_ulp_hmss_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548876",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_axi_vip_ctrl_userpf_2_synth_1_ulp_axi_vip_ctrl_userpf_2_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548876",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel2_slr1_0_synth_1_ulp_proc_sys_reset_kernel2_slr1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548876",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_kernel2_slr2_0_synth_1_ulp_proc_sys_reset_kernel2_slr2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548877",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_regslice_control_userpf_2_synth_1_ulp_regslice_control_userpf_2_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548878",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_ii_level0_wire_0_synth_1_ulp_ii_level0_wire_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548878",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_proc_sys_reset_freerun_slr0_0_synth_1_ulp_proc_sys_reset_freerun_slr0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548878",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_regslice_control_userpf_0_synth_1_ulp_regslice_control_userpf_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548879",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_aclk_kernel_00_adapt_0_synth_1_bd_22c0_aclk_kernel_00_adapt_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548879",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_gpio_ucs_control_status_0_synth_1_bd_22c0_gpio_ucs_control_status_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548880",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_init_reduce_0_synth_1_bd_85ad_init_reduce_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548880",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_slice0_2_0_synth_1_bd_85ad_slice0_2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548881",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_58f6_lut_buffer_0_synth_1_bd_58f6_lut_buffer_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548881",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_58f6_xsdbm_0_synth_1_bd_58f6_xsdbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548882",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_fanout_aresetn_kernel_01_slr1_4_0_synth_1_bd_22c0_fanout_aresetn_kernel_01_slr1_4_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548883",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_fanout_aresetn_kernel_00_slr1_4_0_synth_1_bd_22c0_fanout_aresetn_kernel_00_slr1_4_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548883",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_xbar_1_synth_1_bd_22c0_xbar_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548884",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_s00_regslice_15_synth_1_ulp_s00_regslice_15_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548884",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_7cf0_bsip_0_synth_1_bd_7cf0_bsip_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548885",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_7cf0_bs_switch_1_0_synth_1_bd_7cf0_bs_switch_1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548885",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_097b_user_debug_bridge_0_synth_1_bd_097b_user_debug_bridge_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548886",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_7cf0_axi_jtag_0_synth_1_bd_7cf0_axi_jtag_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548886",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_097b_build_info_0_synth_1_bd_097b_build_info_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548887",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_097b_user_debug_hub_0_synth_1_bd_097b_user_debug_hub_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548887",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_m01_regslice_0_synth_1_ulp_m01_regslice_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548888",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_frequency_counter_aclk_kernel_00_0_synth_1_bd_22c0_frequency_counter_aclk_kernel_00_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548888",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_frequency_counter_aclk_0_synth_1_bd_22c0_frequency_counter_aclk_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548889",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_m00_regslice_0_synth_1_ulp_m00_regslice_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548889",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clock_throttling_aclk_kernel_01_0_synth_1_bd_22c0_clock_throttling_aclk_kernel_01_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548890",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_psreset_aclk_freerun_0_synth_1_bd_22c0_psreset_aclk_freerun_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548890",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_frequency_counter_aclk_hbm_0_synth_1_bd_22c0_frequency_counter_aclk_hbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548891",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_psreset_kernel_00_0_synth_1_bd_22c0_psreset_kernel_00_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548891",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_fanout_aresetn_hbm_0_synth_1_bd_22c0_fanout_aresetn_hbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548892",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_psreset_hbm_0_synth_1_bd_22c0_psreset_hbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548892",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clkwiz_hbm_0_synth_1_bd_22c0_clkwiz_hbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548893",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clock_throttling_avg_0_synth_1_bd_22c0_clock_throttling_avg_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548893",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_gapping_demand_toggle_0_synth_1_bd_22c0_gapping_demand_toggle_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548894",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_gapping_demand_update_0_synth_1_bd_22c0_gapping_demand_update_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548894",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_fanout_aresetn_ctrl_slr0_2_0_synth_1_bd_22c0_fanout_aresetn_ctrl_slr0_2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548895",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_build_info_0_synth_1_bd_22c0_build_info_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548895",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_gpio_gapping_demand_0_synth_1_bd_22c0_gpio_gapping_demand_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548896",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_fanout_aresetn_pcie_slr0_3_0_synth_1_bd_22c0_fanout_aresetn_pcie_slr0_3_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548896",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clock_shutdown_latch_0_synth_1_bd_22c0_clock_shutdown_latch_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548897",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clk_hbm_adapt_0_synth_1_bd_22c0_clk_hbm_adapt_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548897",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clkwiz_aclk_kernel_01_0_synth_1_bd_22c0_clkwiz_aclk_kernel_01_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548898",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_psreset_kernel_01_0_synth_1_bd_22c0_psreset_kernel_01_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548899",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_aclk_kernel_01_cont_adapt_0_synth_1_bd_22c0_aclk_kernel_01_cont_adapt_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548899",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_interconnect2_1_0_synth_1_bd_85ad_interconnect2_1_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548900",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clock_throttling_aclk_kernel_00_0_synth_1_bd_22c0_clock_throttling_aclk_kernel_00_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548900",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_clkwiz_aclk_kernel_00_0_synth_1_bd_22c0_clkwiz_aclk_kernel_00_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548901",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_xbar_0_synth_1_ulp_xbar_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548902",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_xbar_0_synth_1_bd_22c0_xbar_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548902",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_par_decoder_1_0_synth_1_ulp_par_decoder_1_0_utilization_synth.rpt",
+  "name": "par_decoder",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548903",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_auto_cc_1_synth_1_ulp_auto_cc_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548903",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_xbar_1_synth_1_ulp_xbar_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548904",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_slice1_0_0_synth_1_bd_85ad_slice1_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548904",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_s00_regslice_16_synth_1_ulp_s00_regslice_16_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548905",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_vip_S00_0_synth_1_bd_85ad_vip_S00_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548905",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/ulp_auto_cc_0_synth_1_ulp_auto_cc_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548906",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_interconnect0_2_0_synth_1_bd_85ad_interconnect0_2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548906",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_22c0_auto_cc_0_synth_1_bd_22c0_auto_cc_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548907",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_hbm_reset_sync_SLR0_0_synth_1_bd_85ad_hbm_reset_sync_SLR0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548907",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_axi_apb_bridge_inst_0_synth_1_bd_85ad_axi_apb_bridge_inst_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548908",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_interconnect1_0_0_synth_1_bd_85ad_interconnect1_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548908",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/syn/bd_85ad_hbm_inst_0_synth_1_bd_85ad_hbm_inst_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548910",
+ "status": {
+  "cmdId": "4fee5903-6aac-422e-9b7e-095feac30e9c",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548960",
+ "status": {
+  "cmdId": "921a9531-147e-475c-9517-7399a65bc521",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548970",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/logs/optraceViewer.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "OPERATION_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Mon Nov 23 00:22:28 2026",
+ "timestampMillis": "1795418548971",
+ "status": {
+  "cmdId": "0e176890-d817-4f2e-985b-8ef676809adf",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:29 2026",
+ "timestampMillis": "1795418549091",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/reports/link/v++_link_par_d5b_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Mon Nov 23 00:22:29 2026",
+ "timestampMillis": "1795418549092",
+ "report": {
+  "path": "/users/sohamb1/qec_runs/par_d5b/_x/v++_link_par_d5b_guidance.pb3",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

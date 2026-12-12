@@ -1,0 +1,11 @@
+shots=100000
+nontrivial_shots=99608
+decode_ms=1124.54
+us_per_shot=11.2454
+mean_grow_iters=3.9405
+p50_grow_iters=4
+p99_grow_iters=9
+p999_grow_iters=13
+max_grow_iters=22
+invalid=0
+cap_hits=0

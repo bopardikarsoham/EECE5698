@@ -1,0 +1,386 @@
+Option Map File Used: '/fpga/Xilinx/Vitis/2023.1/data/vitis/vpp/optMap.xml'
+
+****** v++ v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: /users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003
+	Log files: /users/sohamb1/qec_runs/par_d3p003/_x/logs/par_d3p003
+Running Dispatch Server on port: 37245
+INFO: [v++ 60-1548] Creating build summary session with primary output /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo.compile_summary, at Sat Dec  5 16:27:09 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003/v++_compile_par_d3p003_guidance.html', at Sat Dec  5 16:27:09 2026
+INFO: [v++ 60-895]   Target platform: /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2023.1
+INFO: [v++ 60-585] Compiling for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+WARNING: [v++ 60-889] User-specified kernel frequency for ID 0 is the same as the default frequency 300 MHz, so it will be ignored
+INFO: [v++ 60-242] Creating kernel: 'par_decoder'
+
+===>The following messages were generated while  performing high-level synthesis for kernel: par_decoder Log file: /users/sohamb1/qec_runs/par_d3p003/_x/par_d3p003/par_decoder/vitis_hls.log :
+INFO: [v++ 204-61] Pipelining loop 'rd'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'rd'
+INFO: [v++ 204-61] Pipelining loop 'machine'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'machine'
+INFO: [v++ 204-61] Pipelining loop 'wr'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'wr'
+INFO: [v++ 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [v++ 200-789] **** Estimated Fmax: 211.77 MHz
+INFO: [v++ 60-594] Finished kernel compilation
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /users/sohamb1/qec_runs/par_d3p003/_x/reports/par_d3p003/system_estimate_par_d3p003.xtxt
+INFO: [v++ 60-586] Created build/par_d3p003.xo
+INFO: [v++ 60-2343] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run the following command. 
+    vitis_analyzer /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo.compile_summary 
+INFO: [v++ 60-791] Total elapsed time: 0h 3m 12s
+INFO: [v++ 60-1653] Closing dispatch client.
+Option Map File Used: '/fpga/Xilinx/Vitis/2023.1/data/vitis/vpp/optMap.xml'
+
+****** v++ v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /users/sohamb1/qec_runs/par_d3p003/_x/reports/link
+	Log files: /users/sohamb1/qec_runs/par_d3p003/_x/logs/link
+Running Dispatch Server on port: 38125
+INFO: [v++ 60-1548] Creating build summary session with primary output /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin.link_summary, at Sat Dec  5 16:30:24 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/users/sohamb1/qec_runs/par_d3p003/_x/reports/link/v++_link_par_d3p003_guidance.html', at Sat Dec  5 16:30:24 2026
+INFO: [v++ 60-895]   Target platform: /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2023.1
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+WARNING: [v++ 60-889] User-specified kernel frequency for ID 0 is the same as the default frequency 300 MHz, so it will be ignored
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [16:30:27] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo --xpfm /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --target hw --output_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/int --temp_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [16:30:29] build_xd_ip_db started: /fpga/Xilinx/Vitis/2023.1/bin/build_xd_ip_db -ip_search 0  -sds-pf /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/hw.hpfm -clkid 0 -ip /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/iprepo/xilinx_com_hls_par_decoder_1_0,par_decoder -o /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [16:30:34] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 440.992 ; gain = 0.000 ; free physical = 50560 ; free virtual = 60886
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [16:30:34] cfgen started: /fpga/Xilinx/Vitis/2023.1/bin/cfgen  -dpa_mem_offload false -dmclkid 0 -r /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: par_decoder, num: 1  {par_decoder_1}
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.dets to HBM[0]
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.out to HBM[0]
+INFO: [SYSTEM_LINK 82-37] [16:30:41] cfgen finished successfully
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 440.992 ; gain = 0.000 ; free physical = 50557 ; free virtual = 60884
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [16:30:41] cf2bd started: /fpga/Xilinx/Vitis/2023.1/bin/cf2bd  --linux --trace_buffer 1024 --input_file /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.xsd --temp_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link --output_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/int --target_bd ulp.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd ulp.bd -dn dr -dp /users/sohamb1/qec_runs/par_d3p003/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [16:30:44] cf2bd finished successfully
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 440.992 ; gain = 0.000 ; free physical = 50540 ; free virtual = 60874
+INFO: [v++ 60-1441] [16:30:44] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 50657 ; free virtual = 60943
+INFO: [v++ 60-1443] [16:30:44] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /users/sohamb1/qec_runs/par_d3p003/_x/link/int/sdsl.dat -rtd /users/sohamb1/qec_runs/par_d3p003/_x/link/int/cf2sw.rtd -nofilter /users/sohamb1/qec_runs/par_d3p003/_x/link/int/cf2sw_full.rtd -xclbin /users/sohamb1/qec_runs/par_d3p003/_x/link/int/xclbin_orig.xml -o /users/sohamb1/qec_runs/par_d3p003/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [v++ 60-1441] [16:30:49] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 50650 ; free virtual = 60937
+INFO: [v++ 60-1443] [16:30:49] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [v++ 60-1441] [16:30:49] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.25 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 50633 ; free virtual = 60920
+INFO: [v++ 60-1443] [16:30:49] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 300 --remote_ip_cache /users/sohamb1/qec_runs/par_d3p003/.ipcache --output_dir /users/sohamb1/qec_runs/par_d3p003/_x/link/int --log_dir /users/sohamb1/qec_runs/par_d3p003/_x/logs/link --report_dir /users/sohamb1/qec_runs/par_d3p003/_x/reports/link --config /users/sohamb1/qec_runs/par_d3p003/_x/link/int/vplConfig.ini -k /users/sohamb1/qec_runs/par_d3p003/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /users/sohamb1/qec_runs/par_d3p003/_x/link --no-info --iprepo /users/sohamb1/qec_runs/par_d3p003/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0 --messageDb /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link/vpl.pb /users/sohamb1/qec_runs/par_d3p003/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+
+****** vpl v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2023.1
+INFO: [VPL 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+WARNING: [VPL 60-889] User-specified kernel frequency for ID 0 is the same as the default frequency 300 MHz, so it will be ignored
+INFO: [VPL 60-1032] Extracting hardware platform to /users/sohamb1/qec_runs/par_d3p003/_x/link/vivado/vpl/.local/hw_platform
+[16:31:08] Run vpl: Step create_project: Started
+Creating Vivado project.
+[16:31:14] Run vpl: Step create_project: Completed
+[16:31:14] Run vpl: Step create_bd: Started
+[16:32:02] Run vpl: Step create_bd: Completed
+[16:32:02] Run vpl: Step update_bd: Started
+[16:32:02] Run vpl: Step update_bd: Completed
+[16:32:02] Run vpl: Step generate_target: Started
+[16:33:08] Run vpl: Step generate_target: Completed
+[16:33:08] Run vpl: Step config_hw_runs: Started
+[16:33:53] Run vpl: Step config_hw_runs: Completed
+[16:33:53] Run vpl: Step synth: Started
+[16:34:24] Block-level synthesis in progress, 0 of 137 jobs complete, 4 jobs running.
+[16:34:54] Block-level synthesis in progress, 0 of 137 jobs complete, 4 jobs running.
+[16:35:24] Block-level synthesis in progress, 4 of 137 jobs complete, 0 jobs running.
+[16:35:54] Block-level synthesis in progress, 5 of 137 jobs complete, 3 jobs running.
+[16:36:24] Block-level synthesis in progress, 6 of 137 jobs complete, 3 jobs running.
+[16:36:54] Block-level synthesis in progress, 8 of 137 jobs complete, 2 jobs running.
+[16:37:25] Block-level synthesis in progress, 9 of 137 jobs complete, 3 jobs running.
+[16:37:55] Block-level synthesis in progress, 10 of 137 jobs complete, 4 jobs running.
+[16:38:25] Block-level synthesis in progress, 12 of 137 jobs complete, 3 jobs running.
+[16:38:55] Block-level synthesis in progress, 14 of 137 jobs complete, 2 jobs running.
+[16:39:25] Block-level synthesis in progress, 15 of 137 jobs complete, 3 jobs running.
+[16:39:55] Block-level synthesis in progress, 16 of 137 jobs complete, 3 jobs running.
+[16:40:25] Block-level synthesis in progress, 18 of 137 jobs complete, 3 jobs running.
+[16:40:56] Block-level synthesis in progress, 18 of 137 jobs complete, 4 jobs running.
+[16:41:26] Block-level synthesis in progress, 22 of 137 jobs complete, 0 jobs running.
+[16:41:56] Block-level synthesis in progress, 22 of 137 jobs complete, 4 jobs running.
+[16:42:26] Block-level synthesis in progress, 24 of 137 jobs complete, 2 jobs running.
+[16:42:56] Block-level synthesis in progress, 25 of 137 jobs complete, 3 jobs running.
+[16:43:26] Block-level synthesis in progress, 26 of 137 jobs complete, 4 jobs running.
+[16:43:57] Block-level synthesis in progress, 27 of 137 jobs complete, 3 jobs running.
+[16:44:27] Block-level synthesis in progress, 30 of 137 jobs complete, 3 jobs running.
+[16:44:57] Block-level synthesis in progress, 31 of 137 jobs complete, 3 jobs running.
+[16:45:27] Block-level synthesis in progress, 34 of 137 jobs complete, 1 job running.
+[16:45:57] Block-level synthesis in progress, 37 of 137 jobs complete, 2 jobs running.
+[16:46:28] Block-level synthesis in progress, 37 of 137 jobs complete, 4 jobs running.
+[16:46:58] Block-level synthesis in progress, 39 of 137 jobs complete, 3 jobs running.
+[16:47:28] Block-level synthesis in progress, 41 of 137 jobs complete, 4 jobs running.
+[16:47:58] Block-level synthesis in progress, 42 of 137 jobs complete, 3 jobs running.
+[16:48:29] Block-level synthesis in progress, 45 of 137 jobs complete, 2 jobs running.
+[16:48:59] Block-level synthesis in progress, 45 of 137 jobs complete, 4 jobs running.
+[16:49:29] Block-level synthesis in progress, 48 of 137 jobs complete, 1 job running.
+[16:49:59] Block-level synthesis in progress, 49 of 137 jobs complete, 4 jobs running.
+[16:50:29] Block-level synthesis in progress, 49 of 137 jobs complete, 4 jobs running.
+[16:51:00] Block-level synthesis in progress, 53 of 137 jobs complete, 2 jobs running.
+[16:51:30] Block-level synthesis in progress, 53 of 137 jobs complete, 4 jobs running.
+[16:52:00] Block-level synthesis in progress, 56 of 137 jobs complete, 1 job running.
+[16:52:30] Block-level synthesis in progress, 57 of 137 jobs complete, 4 jobs running.
+[16:53:01] Block-level synthesis in progress, 57 of 137 jobs complete, 4 jobs running.
+[16:53:31] Block-level synthesis in progress, 60 of 137 jobs complete, 1 job running.
+[16:54:01] Block-level synthesis in progress, 63 of 137 jobs complete, 4 jobs running.
+[16:54:31] Block-level synthesis in progress, 68 of 137 jobs complete, 3 jobs running.
+[16:55:02] Block-level synthesis in progress, 75 of 137 jobs complete, 0 jobs running.
+[16:55:32] Block-level synthesis in progress, 78 of 137 jobs complete, 1 job running.
+[16:56:02] Block-level synthesis in progress, 80 of 137 jobs complete, 2 jobs running.
+[16:56:32] Block-level synthesis in progress, 83 of 137 jobs complete, 2 jobs running.
+[16:57:03] Block-level synthesis in progress, 86 of 137 jobs complete, 3 jobs running.
+[16:57:33] Block-level synthesis in progress, 87 of 137 jobs complete, 3 jobs running.
+[16:58:03] Block-level synthesis in progress, 89 of 137 jobs complete, 3 jobs running.
+[16:58:33] Block-level synthesis in progress, 90 of 137 jobs complete, 3 jobs running.
+[16:59:04] Block-level synthesis in progress, 93 of 137 jobs complete, 3 jobs running.
+[16:59:34] Block-level synthesis in progress, 94 of 137 jobs complete, 3 jobs running.
+[17:00:04] Block-level synthesis in progress, 96 of 137 jobs complete, 2 jobs running.
+[17:00:35] Block-level synthesis in progress, 96 of 137 jobs complete, 4 jobs running.
+[17:01:05] Block-level synthesis in progress, 98 of 137 jobs complete, 3 jobs running.
+[17:01:35] Block-level synthesis in progress, 101 of 137 jobs complete, 3 jobs running.
+[17:02:05] Block-level synthesis in progress, 102 of 137 jobs complete, 3 jobs running.
+[17:02:36] Block-level synthesis in progress, 104 of 137 jobs complete, 3 jobs running.
+[17:03:06] Block-level synthesis in progress, 106 of 137 jobs complete, 3 jobs running.
+[17:03:36] Block-level synthesis in progress, 110 of 137 jobs complete, 2 jobs running.
+[17:04:07] Block-level synthesis in progress, 114 of 137 jobs complete, 4 jobs running.
+[17:04:37] Block-level synthesis in progress, 120 of 137 jobs complete, 2 jobs running.
+[17:05:07] Block-level synthesis in progress, 124 of 137 jobs complete, 2 jobs running.
+[17:05:37] Block-level synthesis in progress, 130 of 137 jobs complete, 0 jobs running.
+[17:06:08] Block-level synthesis in progress, 131 of 137 jobs complete, 3 jobs running.
+[17:06:38] Block-level synthesis in progress, 131 of 137 jobs complete, 4 jobs running.
+[17:07:08] Block-level synthesis in progress, 135 of 137 jobs complete, 2 jobs running.
+[17:07:39] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[17:08:09] Block-level synthesis in progress, 137 of 137 jobs complete, 0 jobs running.
+[17:08:39] Top-level synthesis in progress.
+[17:09:10] Top-level synthesis in progress.
+[17:09:41] Run vpl: Step synth: Completed
+[17:09:41] Run vpl: Step impl: Started
+[17:16:15] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 45m 24s 
+
+[17:16:15] Starting logic optimization..
+[17:16:45] Phase 1 Retarget
+[17:17:16] Phase 2 Constant propagation
+[17:17:16] Phase 3 Sweep
+[17:17:16] Phase 4 BUFG optimization
+[17:17:46] Phase 5 Shift Register Optimization
+[17:17:46] Phase 6 Post Processing Netlist
+[17:18:16] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 02m 01s 
+
+[17:18:16] Starting logic placement..
+[17:18:47] Phase 1 Placer Initialization
+[17:18:47] Phase 1.1 Placer Initialization Netlist Sorting
+[17:21:18] Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+[17:21:18] Phase 1.3 Build Placer Netlist Model
+[17:22:49] Phase 1.4 Constrain Clocks/Macros
+[17:22:49] Phase 2 Global Placement
+[17:22:49] Phase 2.1 Floorplanning
+[17:23:19] Phase 2.1.1 Partition Driven Placement
+[17:23:19] Phase 2.1.1.1 PBP: Partition Driven Placement
+[17:23:19] Phase 2.1.1.2 PBP: Clock Region Placement
+[17:23:50] Phase 2.1.1.3 PBP: Compute Congestion
+[17:24:20] Phase 2.1.1.4 PBP: UpdateTiming
+[17:24:20] Phase 2.1.1.5 PBP: Add part constraints
+[17:24:20] Phase 2.2 Physical Synthesis After Floorplan
+[17:24:51] Phase 2.3 Update Timing before SLR Path Opt
+[17:24:51] Phase 2.4 Post-Processing in Floorplanning
+[17:24:51] Phase 2.5 Global Placement Core
+[17:34:28] Phase 2.5.1 UpdateTiming Before Physical Synthesis
+[17:34:58] Phase 2.5.2 Physical Synthesis In Placer
+[17:35:59] Phase 3 Detail Placement
+[17:36:29] Phase 3.1 Commit Multi Column Macros
+[17:36:29] Phase 3.2 Commit Most Macros & LUTRAMs
+[17:36:59] Phase 3.3 Small Shape DP
+[17:36:59] Phase 3.3.1 Small Shape Clustering
+[17:37:30] Phase 3.3.2 Flow Legalize Slice Clusters
+[17:37:30] Phase 3.3.3 Slice Area Swap
+[17:37:30] Phase 3.3.3.1 Slice Area Swap Initial
+[17:38:00] Phase 3.4 Place Remaining
+[17:38:00] Phase 3.5 Re-assign LUT pins
+[17:38:30] Phase 3.6 Pipeline Register Optimization
+[17:38:30] Phase 3.7 Fast Optimization
+[17:39:01] Phase 4 Post Placement Optimization and Clean-Up
+[17:39:01] Phase 4.1 Post Commit Optimization
+[17:39:31] Phase 4.1.1 Post Placement Optimization
+[17:40:01] Phase 4.1.1.1 BUFG Insertion
+[17:40:01] Phase 1 Physical Synthesis Initialization
+[17:40:01] Phase 4.1.1.2 BUFG Replication
+[17:40:01] Phase 4.1.1.3 Post Placement Timing Optimization
+[17:42:03] Phase 4.1.1.4 Replication
+[17:43:03] Phase 4.2 Post Placement Cleanup
+[17:43:03] Phase 4.3 Placer Reporting
+[17:43:03] Phase 4.3.1 Print Estimated Congestion
+[17:43:03] Phase 4.4 Final Placement Cleanup
+[17:45:05] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 00h 26m 48s 
+
+[17:45:05] Starting logic routing..
+[17:45:05] Phase 1 Build RT Design
+[17:46:36] Phase 2 Router Initialization
+[17:46:36] Phase 2.1 Fix Topology Constraints
+[17:46:36] Phase 2.2 Pre Route Cleanup
+[17:46:36] Phase 2.3 Global Clock Net Routing
+[17:47:06] Phase 2.4 Update Timing
+[17:48:07] Phase 2.5 Update Timing for Bus Skew
+[17:48:07] Phase 2.5.1 Update Timing
+[17:48:37] Phase 3 Initial Routing
+[17:48:37] Phase 3.1 Global Routing
+[17:49:07] Phase 4 Rip-up And Reroute
+[17:49:07] Phase 4.1 Global Iteration 0
+[17:51:09] Phase 4.2 Global Iteration 1
+[17:52:09] Phase 4.3 Global Iteration 2
+[17:52:09] Phase 5 Delay and Skew Optimization
+[17:52:09] Phase 5.1 Delay CleanUp
+[17:52:09] Phase 5.1.1 Update Timing
+[17:52:40] Phase 5.1.2 Update Timing
+[17:53:10] Phase 5.2 Clock Skew Optimization
+[17:53:10] Phase 6 Post Hold Fix
+[17:53:10] Phase 6.1 Hold Fix Iter
+[17:53:10] Phase 6.1.1 Update Timing
+[17:53:40] Phase 7 Leaf Clock Prog Delay Opt
+[17:54:11] Phase 8 Route finalize
+[17:54:11] Phase 9 Verifying routed nets
+[17:54:11] Phase 10 Depositing Routes
+[17:54:41] Phase 11 Resolve XTalk
+[17:54:41] Phase 12 Post Router Timing
+[17:55:11] Finished 5th of 6 tasks (FPGA routing). Elapsed time: 00h 10m 06s 
+
+[17:55:11] Starting bitstream generation..
+[17:55:11] Phase 13 Post-Route Event Processing
+[18:01:15] Creating bitmap...
+[18:12:22] Writing bitstream ./level0_i_ulp_my_rm_partial.bit...
+[18:12:22] Finished 6th of 6 tasks (FPGA bitstream generation). Elapsed time: 00h 17m 11s 
+Check VPL, containing 12 checks, has run: 0 errors, 2 advisory violations
+ADVISORY: [AUTO-FREQ-SCALING-08] For clock clk_kernel_00_unbuffered_net, the auto scaled frequency 313.1 MHz exceeds the original specified frequency. The compiler will select the original specified frequency of 300.0 MHz.
+ADVISORY: [AUTO-FREQ-SCALING-08] For clock hbm_aclk, the auto scaled frequency 462.9 MHz exceeds the original specified frequency. The compiler will select the original specified frequency of 450.0 MHz.
+[18:13:05] Run vpl: Step impl: Completed
+[18:13:05] Run vpl: FINISHED. Run Status: impl Complete!
+INFO: [v++ 60-1441] [18:13:06] Run run_link: Step vpl: Completed
+Time (s): cpu = 00:00:45 ; elapsed = 01:42:17 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 34423 ; free virtual = 46564
+INFO: [v++ 60-1443] [18:13:06] Run run_link: Step rtdgen: Started
+INFO: [v++ 60-1453] Command Line: rtdgen
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_01' (clock ID '1') is being mapped to clock name 'KERNEL_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_00' (clock ID '0') is being mapped to clock name 'DATA_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'hbm_aclk' (clock ID '') is being mapped to clock name 'hbm_aclk' in the xclbin
+INFO: [v++ 60-1230] The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): System (SYSTEM) clock: hbm_aclk = 450, Kernel (KERNEL) clock: ulp_ucs/aclk_kernel_01 = 500, Kernel (DATA) clock: ulp_ucs/aclk_kernel_00 = 300
+INFO: [v++ 60-1453] Command Line: cf2sw -a /users/sohamb1/qec_runs/par_d3p003/_x/link/int/address_map.xml -sdsl /users/sohamb1/qec_runs/par_d3p003/_x/link/int/sdsl.dat -xclbin /users/sohamb1/qec_runs/par_d3p003/_x/link/int/xclbin_orig.xml -rtd /users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003.rtd -o /users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003.xml
+INFO: [v++ 60-1652] Cf2sw returned exit code: 0
+INFO: [v++ 60-1441] [18:13:09] Run run_link: Step rtdgen: Completed
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 34438 ; free virtual = 46580
+INFO: [v++ 60-1443] [18:13:09] Run run_link: Step xclbinutil: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --add-section BITSTREAM:RAW:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003.rtd --append-section :JSON:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/appendSection.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003_xml.rtd --add-section BUILD_METADATA:JSON:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003_build.rtd --add-section EMBEDDED_METADATA:RAW:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003.xml --add-section SYSTEM_METADATA:RAW:/users/sohamb1/qec_runs/par_d3p003/_x/link/int/systemDiagramModelSlrBaseAddress.json --key-value SYS:PlatformVBNV:xilinx_u280_gen3x16_xdma_1_202211_1 --output /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+XRT Build Version: 2.15.225 (2023.1)
+       Build Date: 2023-05-03 10:13:19
+          Hash ID: adf27adb3cfadc6e4c41d6db814159f1329b24f3
+Creating a default 'in-memory' xclbin image.
+
+Section: 'BITSTREAM'(0) was successfully added.
+Size   : 49559522 bytes
+Format : RAW
+File   : '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/partial.bit'
+
+Section: 'MEM_TOPOLOGY'(6) was successfully added.
+Format : JSON
+File   : 'mem_topology'
+
+Section: 'IP_LAYOUT'(8) was successfully added.
+Format : JSON
+File   : 'ip_layout'
+
+Section: 'CONNECTIVITY'(7) was successfully added.
+Format : JSON
+File   : 'connectivity'
+
+Section: 'CLOCK_FREQ_TOPOLOGY'(11) was successfully added.
+Size   : 410 bytes
+Format : JSON
+File   : '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003_xml.rtd'
+
+Section: 'BUILD_METADATA'(14) was successfully added.
+Size   : 2104 bytes
+Format : JSON
+File   : '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003_build.rtd'
+
+Section: 'EMBEDDED_METADATA'(2) was successfully added.
+Size   : 6268 bytes
+Format : RAW
+File   : '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/par_d3p003.xml'
+
+Section: 'SYSTEM_METADATA'(22) was successfully added.
+Size   : 24830 bytes
+Format : RAW
+File   : '/users/sohamb1/qec_runs/par_d3p003/_x/link/int/systemDiagramModelSlrBaseAddress.json'
+
+Section: 'PARTITION_METADATA'(20) was successfully appended to.
+Format : JSON
+File   : 'partition_metadata'
+
+Section: 'IP_LAYOUT'(8) was successfully appended to.
+Format : JSON
+File   : 'ip_layout'
+Successfully wrote (49620862 bytes) to the output file: /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin
+Leaving xclbinutil.
+INFO: [v++ 60-1441] [18:13:09] Run run_link: Step xclbinutil: Completed
+Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.38 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 34387 ; free virtual = 46576
+INFO: [v++ 60-1443] [18:13:09] Run run_link: Step xclbinutilinfo: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --quiet --force --info /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin.info --input /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [v++ 60-1441] [18:13:10] Run run_link: Step xclbinutilinfo: Completed
+Time (s): cpu = 00:00:00.37 ; elapsed = 00:00:00.6 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 34378 ; free virtual = 46567
+INFO: [v++ 60-1443] [18:13:10] Run run_link: Step generate_sc_driver: Started
+INFO: [v++ 60-1453] Command Line: 
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d3p003/_x/link/run_link
+INFO: [v++ 60-1441] [18:13:10] Run run_link: Step generate_sc_driver: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 468.863 ; gain = 0.000 ; free physical = 34378 ; free virtual = 46567
+Check POST-VPL, containing 1 checks, has run: 0 errors
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /users/sohamb1/qec_runs/par_d3p003/_x/reports/link/system_estimate_par_d3p003.xtxt
+INFO: [v++ 60-586] Created /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.ltx
+INFO: [v++ 60-586] Created build/par_d3p003.xclbin
+INFO: [v++ 60-1307] Run completed. Additional information can be found in:
+	Guidance: /users/sohamb1/qec_runs/par_d3p003/_x/reports/link/v++_link_par_d3p003_guidance.html
+	Timing Report: /users/sohamb1/qec_runs/par_d3p003/_x/reports/link/imp/impl_1_hw_bb_locked_timing_summary_routed.rpt
+	Vivado Log: /users/sohamb1/qec_runs/par_d3p003/_x/logs/link/vivado.log
+	Steps Log File: /users/sohamb1/qec_runs/par_d3p003/_x/logs/link/link.steps.log
+
+INFO: [v++ 60-2343] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run the following command. 
+    vitis_analyzer /users/sohamb1/qec_runs/par_d3p003/build/par_d3p003.xclbin.link_summary 
+INFO: [v++ 60-791] Total elapsed time: 1h 42m 57s
+INFO: [v++ 60-1653] Closing dispatch client.
+built build/par_d3p003.xclbin
