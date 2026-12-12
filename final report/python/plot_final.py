@@ -6,6 +6,7 @@ Writes final/figures/:
   fig_versions.png   v1 -> v9c, measured µs per shot (d = 11, p = 0.001)
   fig_latency_d.png  latency per round against d: v9c on the card, parallel design
   fig_resources.png  routed LUTs and BRAM of the final designs
+  fig_pareto.png     chip area against time per round, every design on the card
 
 Data: results/hw/hw_sweep*.csv, results/hw/hw_long_v5.csv, results/hw/bit_v6_v9c/*.csv,
 results/resources_all.csv, and the parallel design's cycle counts (PAR below), which
@@ -180,10 +181,52 @@ def fig_talk():
     plt.close(fig)
 
 
+def fig_pareto():
+    """Chip area against time per round, every design measured on the card (p = 0.003).
+
+    Area is the design's largest routed resource as a % of what the U280 leaves to user
+    kernels: BRAM for v9c (11.4%), LUTs for the parallel design (results/resources_all.csv).
+    Time: mean µs per round from Table 2 of the report (v9c: kernel time incl. I/O;
+    parallel d = 3, 5: state-machine cycles; d = 7, 11: wall time incl. I/O, an upper bound).
+    """
+    seq = [(3, 0.140), (5, 0.372), (7, 0.758), (11, 1.90)]          # v9c, 11.4% (BRAM)
+    par = {3: (0.9, 0.012), 5: (4.4, 0.037), 7: (9.0, 0.28), 11: (5.2, 0.367)}
+    colors = {3: "#7c5cd6", 5: BLUE, 7: ORANGE, 11: AQUA}
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    for d, y in seq:
+        x2, y2 = par[d]
+        c = colors[d]
+        ax.annotate("", xy=(x2, y2), xytext=(11.4, y),
+                    arrowprops=dict(arrowstyle="->", color=c, lw=1.2, alpha=0.6))
+        ax.plot([11.4], [y], marker="o", ms=8, color=c, ls="none")
+        ax.plot([x2], [y2], marker="D", ms=8, color=c, ls="none")
+        ax.annotate(f"d = {d}", (11.4, y), xytext=(8, 0), textcoords="offset points",
+                    va="center", fontsize=9, color=INK)
+        lab = "d = 11, 2 rounds" if d == 11 else f"d = {d}"
+        ax.annotate(lab, (x2, y2), xytext=(0, 9), textcoords="offset points",
+                    ha="center", fontsize=9, color=INK)
+    ax.axhline(1.0, color=INK2, lw=1, ls=":")
+    ax.annotate("1 µs per round budget", (0.3, 1.0), xytext=(0, 4), textcoords="offset points",
+                fontsize=9, color=INK2)
+    ax.plot([], [], marker="o", ls="none", color=INK2, label="sequential v9c (one bitstream, any d ≤ 11)")
+    ax.plot([], [], marker="D", ls="none", color=INK2, label="parallel (one bitstream per code)")
+    ax.set_yscale("log")
+    ax.set_xlim(0, 14)
+    ax.set_ylim(0.007, 3)
+    ax.set_yticks([0.01, 0.1, 1])
+    ax.set_yticklabels(["0.01", "0.1", "1"])
+    ax.set_xlabel("chip area: largest resource used (% of the U280's user region)")
+    ax.set_ylabel("mean decoding time per round (µs)")
+    ax.legend(loc="lower right", fontsize=9)
+    fig.savefig(f"{OUT}/fig_pareto.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_versions()
     fig_latency_d()
     fig_resources()
     fig_talk()
+    fig_pareto()
     print("wrote", ", ".join(sorted(os.listdir(OUT))))

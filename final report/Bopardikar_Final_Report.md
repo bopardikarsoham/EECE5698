@@ -4,10 +4,12 @@ EECE 5698, Soham Bopardikar.
 
 **GitHub repository:** https://github.com/bopardikarsoham/EECE5698 (branch `final-report`,
 folder `final report/`). All code, inputs, golden outputs, reports and results are there;
-the bitstreams are attached to the repository's `final` release (section 7.2).
+the bitstreams are attached to the repository's `final` release:
+https://github.com/bopardikarsoham/EECE5698/releases/tag/final. Step-by-step commands are in
+the folder's `README.md`.
 
 **Status: done.** Both designs run on the U280 and every planned result is in this report.
-Nothing further is planned for the semester; section 6 lists what I would do with more time.
+What remains this term is the demo; section 7 lists what I would do with more time.
 
 ## 1. The problem
 
@@ -38,13 +40,17 @@ operation, d rounds, Z-memory experiments.
 
 ## 2. Two designs
 
+### 2.1 Sequential decoder
+
 **Sequential decoder (v9c, `src/uf_fast.h`, `src/kernel/qec_decoder.cpp`).** One engine
 walks the clusters, handling a defect's edges 12 at a time. The graph is **loaded at run
 time**, so one bitstream decodes every d up to 17 and any noise model. It went through
-nine versions (section 4.1); the final one, v9c, keeps the graph and all per-node and
+nine versions (section 4.2); the final one, v9c, keeps the graph and all per-node and
 per-edge state in on-chip RAM, splits the edge frontier into 12 banks so 12 lanes write
 in parallel, and returns per-stage loop counters with every prediction, so the time on
 the card can be broken down by stage.
+
+### 2.2 Parallel decoder
 
 **Parallel decoder (`src/par/`).** One processing element per node and per edge, as in
 Helios [11, 12] and Collision Clustering [13]. The graph is **wired in at synthesis
@@ -58,15 +64,58 @@ Both designs grow clusters exactly as the C++ reference does, so their clusters 
 identical. The parallel design may peel a different spanning forest, which changes a few
 predictions but not the accuracy (Table 3).
 
-## 3. How the results were checked
+**The algorithm, in pseudo-code** (both designs compute this; they differ in how):
+
+```
+clusters = one per fired check (defect)
+while some cluster has odd parity:            # odd = unmatched defect inside
+    grow every odd cluster by one unit along its boundary edges
+    merge clusters joined by a fully grown edge   (union-find: union by size, path compression)
+peel: build a spanning forest of each cluster, then walk it leaves-first,
+      flipping an edge whenever the node below it is still unmatched
+prediction = parity of flipped edges that cross the logical operator
+```
+
+The sequential design runs this loop over lists of defects and edges; the parallel design
+gives every node and edge its own small circuit, so a whole growth step, merge or peel
+level happens in one or a few clock cycles for the whole graph at once.
+
+### 2.3 What runs in hardware and what in software
+
+| Step | Where | What |
+|---|---|---|
+| Test data | Software (Python), once | Stim [9] simulates the circuit and 100,000 to 1,000,000 shots with their true answers; PyMatching [7, 17] gives the accuracy baseline |
+| Golden outputs | Software (C++), once | My reference union-find decoder (`src/uf_core.h`); `tools/par_model.cpp` for the parallel design's forest |
+| Host | Software (C++, XRT [19]) on the FPGA node's CPU | Loads graph and shots into card memory, starts the kernel, reads the predictions back, compares every one |
+| Decoder | **Hardware** (U280) | The decoder kernel compiled by Vitis HLS; returns one predicted logical flip per shot plus its own cycle or stage counts |
+
+Only the decoder is in hardware: it is the part that must keep up with the 1 µs rounds,
+worst case included. Simulation, golden outputs and checking run once per case and have
+no deadline, so they stay in software.
+
+### 2.4 Baselines
+
+| Baseline | What it is | Used for |
+|---|---|---|
+| CPU, same algorithm | My C++ union-find decoder (the v9c source) on one core of an Apple M3 laptop | Hardware vs software speed (section 4.5) |
+| CPU, best public decoder | PyMatching 2 [7, 8] (exact matching), same machine | Speed (4.5) and accuracy (4.3) |
+| v1 | The reference decoder ported to HLS unchanged: 2,499 µs per shot at d = 11, p = 0.001 on the card | What the sequential optimizations gained (334×, section 4.2) |
+| v9c | The final sequential design | Baseline for the parallel design (Table 2) |
+| Published FPGA decoders | Helios [12], Collision Clustering [13], Micro Blossom [14] | Context (section 4.4) |
+
+## 3. How the code was tested, and the experimental setup
 
 - **Bit-exactness.** Every hardware run compares every prediction with a golden output
   (`expected_pred.bin` from the reference decoder; `par_expected.bin` for the parallel
   design, from `tools/par_model.cpp`). v9c passes all 43 standard cases and all 18
   large ones (d = 13–17) on the card: about 1.9 million shots, none different
   (`results/hw/bit_v6_v9c/`). The parallel bitstreams pass every case they were run on:
-  2.2 million shots at d = 3, 5 and 7, p = 0.001 to 0.01 (`results/hw/card_par/`,
-  `results/hw/par_d7/`).
+  2.4 million shots at d = 3, 5, 7 and d = 11 (2 rounds per decode), p = 0.001 to 0.01
+  (`results/hw/card_par/`, `results/hw/par_d7/`, `results/hw/par_d11r2/`). Over the whole
+  project the card decoded about 10.2 million shots in 372 runs with 0 mismatches.
+- **Before hardware.** Every design change was first checked in g++ (the kernel source
+  compiled as ordinary C++) against the golden outputs on every shot, then in Vitis HLS
+  C simulation and C/RTL co-simulation (200 shots), and only then built.
 - **Time.** For v9c it is the kernel time measured on the card for one call over all shots, divided
   by the number of shots. Per round = per shot / d. The tail (p99.9) is estimated from
   each shot's work counted on the card × the case's measured cycles per unit of work.
@@ -76,7 +125,28 @@ predictions but not the accuracy (Table 3).
 - **Accuracy** is scored on the same shots for every decoder: the fraction of shots whose
   predicted logical flip differs from the true one recorded by Stim.
 - **Resources** are from the routed design (Vivado, kernel only), not HLS estimates;
-  the HLS estimates were 2.3–4.3× too high.
+  the HLS estimates were 2.3–4.5× too high.
+
+**Experimental setup.** Every result follows the same steps (exact commands in the
+folder's `README.md`):
+
+1. **Data:** Stim [9] (`python/gen_data.py`) generates the surface-code circuit with
+   circuit-level noise p on every operation, d rounds (2 for the d = 11 window), a fixed
+   seed (5698), and writes the decoding graph, the shots and the true answers; PyMatching
+   decodes the same shots.
+2. **Golden outputs:** the C++ reference decoder (and `tools/par_model.cpp` for the
+   parallel design) decodes every shot.
+3. **Software check:** the kernel source compiled with g++ must match on every shot.
+4. **HLS:** Vitis HLS 2023.1 C simulation, synthesis and C/RTL co-simulation on the Open
+   Cloud Testbed build VM; part `xcu280-fsvh2892-2L-e`.
+5. **Bitstream:** `v++` 2023.1 links the kernel into the U280 platform
+   `xilinx_u280_gen3x16_xdma_1_202211_1` at the target clock (300 MHz for v9c, 250 MHz
+   for the parallel design; `v++` lowers it if timing fails).
+6. **Card run:** the XRT host on the FPGA node (XRT 2.15) runs all shots of a case in one
+   kernel call, reads the predictions and counters back and compares every prediction
+   with the golden output. Time per shot = kernel time / shots; per round = per shot / d.
+7. **CPU baseline:** the same decoder source and PyMatching on one core of an Apple M3
+   laptop, same shots.
 
 ## 4. Results
 
@@ -265,6 +335,29 @@ measured. A faster CPU or more cores raise throughput, not the latency of one de
 hand-written FPGA designs ([12], [13]) are about 10× faster than these HLS designs, so a
 best-against-best comparison would widen the gap rather than close it.
 
+### 4.6 Design trade-offs: area against speed (Pareto graph)
+
+![Figure 4](figures/fig_pareto.png)
+
+*Figure 4. Every design measured on the card, p = 0.003: chip area (the design's
+largest routed resource: BRAM for v9c, LUTs for the parallel design) against mean time
+per round. Arrows go from v9c to the parallel design for the same code.*
+
+| Trade-off | Sequential v9c | Parallel |
+|---|---|---|
+| Speed (mean per round, d = 5) | 0.37 µs | 0.037 µs |
+| Worst case (p99.9 per round, d = 5) | 2.19 µs | 0.20 µs |
+| Area | 11.4% (BRAM-bound, same for every d ≤ 11) | 0.9% (d = 3) to 9.0% (d = 7) of LUTs |
+| Flexibility | One bitstream for any d ≤ 17 and any noise model (graph loaded at run time) | One bitstream per code and noise rate (graph wired in) |
+| Build time | About 2 hours | 2 to 9 hours, growing with d |
+| Largest code on the card | d = 17 | d = 7 whole; d = 11 in 2-round windows |
+
+For a fixed code the parallel design is better on both axes of Figure 4: faster and
+smaller at every d, so v9c is not on the Pareto front for speed and area. What v9c buys
+is flexibility: one bitstream serves every code size and noise model, which matters while
+the hardware and noise are still changing. The optimizations behind both designs are
+listed in section 4.2 (sequential, v1 to v9c) and section 5 (parallel).
+
 ## 5. What limits each design
 
 1. **Sequential: one dependence in the peeling search** (25% of cycles, II = 6), and
@@ -296,7 +389,29 @@ best-against-best comparison would widen the gap rather than close it.
    estimated (d = 7: 477,475 estimated, 105,926 routed), and the routed clocks differed from
    the estimates in both directions (d = 7: 228.6 MHz estimated, 133.4 MHz routed).
 
-## 6. Conclusions
+## 6. Lessons learned
+
+- **What worked:** checking every answer against a reference at every stage (g++, HLS
+  simulation, card) caught bugs early, so the card runs had no surprises in correctness;
+  the on-card counters showed exactly where time went and drove the 334× speed-up.
+- **What surprised me:**
+  - the limit was wiring, not logic: the first d = 7 parallel design used 16% of the
+    LUTs but could not be routed, because the tools packed it into one die;
+  - one chip-wide signal set the clock: registering a single global OR took d = 5 from
+    213.7 to 250 MHz;
+  - HLS estimates were 2.3–4.5× too high on LUTs and wrong in both directions on clock;
+  - the one-worker FPGA design is only about as fast as a laptop core: the speed comes
+    from parallelism, not from being on an FPGA.
+- **What I would do differently:**
+  - give every node its own control from the start, as Helios [12] does, instead of one
+    central state machine, to avoid chip-wide wires;
+  - take a small design all the way to a routed bitstream early instead of trusting
+    estimates;
+  - plan around build time: d = 7 took 2 hours of HLS and 7 hours of linking, and needed
+    up to 79 GB of memory before the design was split; in total about 110 build-hours
+    are logged for about 8 minutes of decoding on the card.
+
+## 7. Conclusions and future work
 
 - Two union-find surface-code decoders run on the U280 and match their references bit
   for bit: the sequential one on about 1.9 million shots for d = 3 to 17, the parallel
@@ -317,135 +432,66 @@ best-against-best comparison would widen the gap rather than close it.
   its kernel counts its own cycles for every shot.
 - Union-find costs 8–26% more logical errors than exact matching.
 
-**Future work.** Joining the d = 11 windows over long runs with a buffer region [4] and
+**Rest of the term.** The project is complete: both designs and all results are in the
+repository. What remains is the demo with Prof. Leeser (December 14–18).
+
+**With more time.** Joining the d = 11 windows over long runs with a buffer region [4] and
 measuring the accuracy cost; a per-node module instantiated in a loop instead of generated straight-
 line code, so HLS can build d ≥ 11; a tiled parallel design for d = 17; several shots in
 flight for throughput; and an on-chip sequential unit next to the parallel one to reach
 MWPM accuracy without a CPU, as Micro Blossom does with an ARM core.
 
-## 7. Input, output and how to run
+## 8. Inputs, outputs and how to run
 
-### 7.1 Tools and settings
+**Repository:** https://github.com/bopardikarsoham/EECE5698, branch `final-report`,
+folder `final report/`. The folder's `README.md` has the exact commands for every step;
+in summary:
 
-| Item | Value |
-|---|---|
-| FPGA board | AMD Alveo U280, Open Cloud Testbed (CloudLab) [16] |
-| Platform | `xilinx_u280_gen3x16_xdma_1_202211_1` (part `xcu280-fsvh2892-2L-e`) |
-| Hardware tools | Vitis HLS and Vitis (`v++`) 2023.1; XRT 2.15 on the FPGA node |
-| Clocks | v9c: 300 MHz (d ≤ 11), 223.8 MHz (d ≤ 17 build). Parallel: d = 3 300 MHz, d = 5 250 MHz, d = 7 133.4 MHz (asked 250, lowered by `v++`), d = 11 window 250 MHz |
-| Kernels | `qec_decoder` (`src/kernel/qec_decoder.cpp`, v9c) and `par_decoder` (`src/par/par_decoder.cpp`, parallel) |
-| Software | g++ or clang (C++17); Python 3.10+ with `requirements.txt` (Stim 1.16, PyMatching 2.4, NumPy, Matplotlib) |
+| Step | Machine | Tool | Time |
+|---|---|---|---|
+| Software check of both decoders | Any (g++, make) | `make check_all`, `make kernel_csim` | 1 min |
+| New data (optional; seed fixed) | Any (Python 3.10+, Stim 1.16, PyMatching 2.4) | `python/gen_data.py` | minutes |
+| Sequential bitstream | OCT build VM, Vitis 2023.1 | `hls/hw_session.sh bitstream` | 2 h |
+| Parallel bitstream (d = 7, d = 11 window) | Build machine, Vitis 2023.1, 24 GB RAM | `hls/build_par_final.sh <case> <name>` | 3.5–9 h |
+| Card run | OCT FPGA node, XRT 2.15 | `build/host` (v9c) or `build/par_host` (parallel) | seconds |
+| Figures | Any (Python) | `python/plot_final.py` | seconds |
 
-### 7.2 Inputs, golden outputs and bitstreams
+**Inputs.** All input data are simulated with Stim [9]; there is no external dataset.
+Each test case is a directory: `graph.txt` (the decoding graph: one line per edge with
+its two detectors, weight and whether it flips the logical bit), `dets.bin` (the shots,
+one bit per detector), `obs.bin` (the true logical flips), `pymatching_pred.bin`,
+`meta.json` (code, d, rounds, p, seed, sizes), and the golden outputs (`expected_pred.bin`
+or `sw_pred.bin` from the reference decoder, `par_expected.bin` for the parallel design).
+The cases used for the card runs are in the repository (`tests/cases/`,
+`tests/par_cases/`): https://github.com/bopardikarsoham/EECE5698/tree/final-report/final%20report/tests.
+Larger cases (up to 1,000,000 shots) are regenerated identically from the fixed seed.
 
-- **Inputs and golden outputs** are in the repository (all small):
-  `tests/cases/` (sequential design) and `tests/par_cases/` (parallel design:
-  `surf_z_d5_p0.003_n100000`, `surf_z_d7_p0.003_n100000` and the d = 11 window
-  `surf_z_d11r2_p0.003_n100000`). Link:
-  https://github.com/bopardikarsoham/EECE5698/tree/final-report/final%20report/tests
-- Each case is a directory: `graph.txt` (the decoding graph: one line per edge with its
-  two detectors, weight and whether it flips the logical bit), `dets.bin` (the shots,
-  one bit per detector), `obs.bin` (the true logical flips), `pymatching_pred.bin`,
-  `meta.json` (code, d, rounds, p, seed, sizes), and the golden outputs
-  `expected_pred.bin` / `sw_pred.bin` (reference decoder) and `par_expected.bin`
-  (parallel design). Larger cases (up to 1,000,000 shots) are regenerated with
-  `python/gen_data.py` (section 7.6); the seed is fixed (5698), so they are identical.
-- **Output.** The card writes one predicted logical flip per shot (plus per-stage
-  counters for v9c and a step count per shot for the parallel design). The host compares
-  every prediction with the golden output and prints `PASS` only if all of them match.
-- **Bitstreams** (`.xclbin`, about 50 MB each, too large for the repository): the
-  repository's `final` release,
-  https://github.com/bopardikarsoham/EECE5698/releases/tag/final
-  (`v9c_bit.xclbin` sequential d ≤ 11, `v9c_big.xclbin` sequential d ≤ 17,
-  `par_d3p003.xclbin`, `par_d5c250.xclbin`, `opt_d7.xclbin` and `d11r2.xclbin` parallel).
-  They can also be rebuilt with the commands below.
+**Outputs.** The card writes one predicted logical flip per shot (plus per-stage counters
+for v9c and a cycle count per shot for the parallel design). The host prints `PASS` only
+if every prediction equals the golden output, then the time per shot and, for the
+parallel design, the mean, p99, p99.9 and maximum cycles per shot.
 
-### 7.3 Software check (any machine, about 1 minute)
+**Bitstreams** (about 50 MB each, not in the repository): release `final`,
+https://github.com/bopardikarsoham/EECE5698/releases/tag/final (`v9c_bit.xclbin`,
+`v9c_big.xclbin`, `par_d3p003.xclbin`, `par_d5c250.xclbin`, `opt_d7.xclbin`,
+`d11r2.xclbin`).
 
-```bash
-make check_all      # reference decoder vs golden outputs:  check_all: 4 / 4 cases PASS
-make kernel_csim    # the v9c kernel source compiled with g++:  kernel_tb: 4 / 4 cases PASS
-```
-
-### 7.4 Sequential design (v9c): bitstream and card run
-
-```bash
-source /fpga/Xilinx/Vitis/2023.1/settings64.sh                     # build VM, about 2 hours
-bash hls/hw_session.sh bitstream v9c src/uf_fast.h 300              # build/qec_decoder.xclbin
-source /opt/xilinx/xrt/setup.sh                                     # FPGA node
-make host
-./build/host build/qec_decoder.xclbin tests/cases/surf_z_d3_p0.01_n100000 work.csv
-```
-
-The last line of the output must be `PASS: FPGA output vs golden`. All cases with a
-summary: `bash hls/hw_session.sh run build/qec_decoder.xclbin v9c data/sweep/*`, then
-`python3 python/hw_summary.py results/hw_v9c.log results/work_v9c results/hw_v9c.csv`.
-For d = 13 to 17 add `KDEFS="UF_MAX_DET=5120 UF_MAX_EDGES=28672"` before the bitstream
-command.
-
-### 7.5 Parallel design: d = 7 and d = 11 (2 rounds per decode)
-
-The graph is wired into the hardware, so each bitstream is built for one case.
-
-```bash
-C=tests/par_cases/surf_z_d7_p0.003_n100000       # or tests/par_cases/surf_z_d11r2_p0.003_n100000
-# 1. golden output for the parallel design (any machine)
-make golden && g++ -std=c++17 -O2 -DUF_MAX_DET=5120 -DUF_MAX_EDGES=28672 tools/par_model.cpp -o build/sw/par_model
-./build/sw/par_model --split-boundary 8 --write-par-expected $C   # writes $C/par_expected.bin (already in the repo)
-# 2. bitstream (build machine with Vitis 2023.1; d = 7: about 9 hours and 24 GB RAM, d = 11 window: about 3.5 hours)
-source /fpga/Xilinx/Vitis/2023.1/settings64.sh
-bash hls/build_par_final.sh $C opt_d7            # build/opt_d7.xclbin (name it d11r2 for the d = 11 case)
-# 3. run on the card (FPGA node)
-source /opt/xilinx/xrt/setup.sh
-g++ -std=c++17 -O2 -I/opt/xilinx/xrt/include src/host/par_host.cpp -o build/par_host -L/opt/xilinx/xrt/lib -lxrt_coreutil -lpthread
-./build/par_host build/opt_d7.xclbin $C 133.4    # the third argument is the clock in MHz (250 for d11r2)
-```
-
-`build_par_final.sh` generates `src/par/par_graph.h` (`python/gen_par_graph.py --modules
---chunks 16 --narrow --split-boundary 8`), runs Vitis HLS with `-D PAR_FUSED -D
-PAR_NOPIPE -D PAR_UNIT` at 250 MHz and links with `v++`. Expected output of the card run:
-
-```
-tests/par_cases/surf_z_d7_p0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
-state-machine cycles per shot: mean 94.49, p99 266, p99.9 381, max 645
-wall time ... us for the run: 1.9408 us per shot (throughput, includes launch and I/O)
-PASS
-```
-
-(d = 11 window: mean 67.70, p99.9 286, 0.7348 µs per decode.) The step counts are
-exact; the µs-per-shot figures vary by a few percent between runs. The d = 3 and d = 5
-bitstreams use `hls/build_par_hw.sh` with the default graph options, as in Update 2. The
-kernel source can also be checked in g++ against `par_expected.bin` on every shot with
-`src/par/par_tb.cpp` (add `-I$XILINX_HLS/include`, since the narrow labels use
-`ap_uint`).
-
-### 7.6 Data, accuracy and CPU comparison (Python and g++)
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python python/gen_data.py --code surf_z --d 11 --rounds 2 --p 0.003 --shots 100000 --out data/surf_z_d11r2_p0.003_n100000
-.venv/bin/python python/sweep.py --codes surf_z --ds 5 7 9 11 --ps 0.003 0.005 --shots 1000000 --out results/sweep_1m.csv
-make build/sw/kernel_tb && ./build/sw/kernel_tb --time --per-shot 100000 tests/par_cases/surf_z_d7_p0.003_n100000
-.venv/bin/python python/plot_final.py                # figures in final/figures/
-```
-
-The CPU numbers in section 4.5 come from the last g++ command (Apple M3, one core) and
-PyMatching's `decode_batch`; they are listed in `results/cpu_compare_m3.txt`.
-
-## 8. Code not written by me
+## 9. Where the code and data come from
 
 All decoder, kernel, host, testbench and analysis code was written for this project.
-External tools and libraries, unmodified: Stim [9], PyMatching [7, 8], NumPy and
+External tools and libraries, unmodified: Stim [9, 18], PyMatching [7, 8, 17], NumPy and
 Matplotlib, AMD Vitis HLS / Vitis 2023.1 and XRT 2.15 (the host follows the standard XRT
 native-API pattern), and the U280 platform `xilinx_u280_gen3x16_xdma_1_202211_1`.
+All input data are simulated with Stim. The hardware is the Open Cloud Testbed's U280 [16].
+All figures are my own plots of my own measurements.
 
-## 9. Use of AI
+## 10. Use of AI
 
 I used Claude in the final project. It helped me with setup, debugging, explaining
 concepts and checking my work. I planned the designs, wrote the observations, and
 decided what to try.
 
-## 10. References
+## 11. References
 
 [1] A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation," *Phys. Rev. A* 86, 032324 (2012).
 [2] B. M. Terhal, "Quantum error correction for quantum memories," *Rev. Mod. Phys.* 87, 307 (2015).
@@ -463,3 +509,6 @@ decided what to try.
 [14] Y. Wu, N. Liyanage, L. Zhong, "Micro Blossom: Accelerated minimum-weight perfect matching decoding for quantum error correction," *ASPLOS* (2025), pp. 639–654.
 [15] AMD, *Vitis High-Level Synthesis User Guide* (UG1399), v2023.1. [Online]. Available: https://docs.amd.com/r/2023.1-English/ug1399-vitis-hls (accessed Dec. 7, 2026).
 [16] Open Cloud Testbed (OCT), hosted on CloudLab. [Online]. Available: https://www.cloudlab.us (accessed Dec. 7, 2026).
+[17] O. Higgott et al., *PyMatching* (software), v2.4. [Online]. Available: https://github.com/oscarhiggott/PyMatching (accessed Dec. 12, 2026).
+[18] C. Gidney, *Stim* (software), v1.16. [Online]. Available: https://github.com/quantumlib/Stim (accessed Dec. 12, 2026).
+[19] AMD, *XRT: Xilinx Runtime documentation*. [Online]. Available: https://xilinx.github.io/XRT/ (accessed Dec. 12, 2026).
