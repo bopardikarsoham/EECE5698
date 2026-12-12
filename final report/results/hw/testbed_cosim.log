@@ -1,0 +1,1367 @@
+== Mon Nov  2 02:51:48 PM MST 2026  fpga-tools.project-test.octfpga-pg0.cloudlab.umass.edu  step=cosim
+== g++ kernel testbench
+./build/sw/kernel_tb tests/cases/rep_d3_p0.01_n100000 tests/cases/surf_z_d3_p0.01_n100000 tests/cases/toy_rep_d3 tests/cases/toy_rep_d5
+PASS  tests/cases/rep_d3_p0.01_n100000 (100000 shots match golden, 0 invalid, 0 cap hits, max 4 growth iterations)
+      work per shot: mean 61.9, p50 17, p99 259, p99.9 342, max 436
+PASS  tests/cases/surf_z_d3_p0.01_n100000 (100000 shots match golden, 0 invalid, 0 cap hits, max 8 growth iterations)
+      work per shot: mean 677.3, p50 787, p99 1717, p99.9 2045, max 2737
+PASS  tests/cases/toy_rep_d3 (4 shots match golden, 0 invalid, 0 cap hits, max 1 growth iterations)
+      work per shot: mean 31.5, p50 40, p99 41, p99.9 41, max 41
+PASS  tests/cases/toy_rep_d5 (16 shots match golden, 0 invalid, 0 cap hits, max 2 growth iterations)
+      work per shot: mean 71.5, p50 70, p99 91, p99.9 91, max 91
+kernel_tb: 4 / 4 cases PASS
+== Vitis HLS C simulation
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.1 (64-bit)
+  **** SW Build 3854077 on May  4 2023
+  **** IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+  **** SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /fpga/Xilinx/Vitis_HLS/2023.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running '/fpga/Xilinx/Vitis_HLS/2023.1/bin/unwrapped/lnx64.o/vitis_hls'
+INFO: [HLS 200-10] For user 'sohamb1' on host 'fpga-build2vm-1.cloudlab.umass.edu' (Linux_x86_64 version 5.15.0-198-generic) on Mon Nov 02 14:51:50 MST 2026
+INFO: [HLS 200-10] On os Ubuntu 22.04.2 LTS
+INFO: [HLS 200-10] In directory '/users/sohamb1/qec'
+Sourcing Tcl script 'hls/run_hls.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset hls_prj 
+INFO: [HLS 200-10] Opening and resetting project '/users/sohamb1/qec/hls_prj'.
+INFO: [HLS 200-1510] Running: set_top qec_decoder 
+INFO: [HLS 200-1510] Running: add_files /users/sohamb1/qec/src/kernel/qec_decoder.cpp 
+INFO: [HLS 200-10] Adding design file '/users/sohamb1/qec/src/kernel/qec_decoder.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/sohamb1/qec/src/kernel/tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/users/sohamb1/qec/src/kernel/tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset sol1 -flow_target vitis 
+INFO: [HLS 200-10] Creating and opening solution '/users/sohamb1/qec/hls_prj/sol1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1510] Running: set_part xcu280-fsvh2892-2L-e 
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1510] Running: create_clock -period 3.33 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1510] Running: csim_design -argv /users/sohamb1/qec/tests/cases/rep_d3_p0.01_n100000 /users/sohamb1/qec/tests/cases/surf_z_d3_p0.01_n100000 /users/sohamb1/qec/tests/cases/toy_rep_d3 /users/sohamb1/qec/tests/cases/toy_rep_d5 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../src/kernel/tb.cpp in debug mode
+   Compiling ../../../../src/kernel/qec_decoder.cpp in debug mode
+   Generating csim.exe
+PASS  /users/sohamb1/qec/tests/cases/rep_d3_p0.01_n100000 (100000 shots match golden, 0 invalid, 0 cap hits, max 4 growth iterations)
+      work per shot: mean 61.9, p50 17, p99 259, p99.9 342, max 436
+PASS  /users/sohamb1/qec/tests/cases/surf_z_d3_p0.01_n100000 (100000 shots match golden, 0 invalid, 0 cap hits, max 8 growth iterations)
+      work per shot: mean 677.3, p50 787, p99 1717, p99.9 2045, max 2737
+PASS  /users/sohamb1/qec/tests/cases/toy_rep_d3 (4 shots match golden, 0 invalid, 0 cap hits, max 1 growth iterations)
+      work per shot: mean 31.5, p50 40, p99 41, p99.9 41, max 41
+PASS  /users/sohamb1/qec/tests/cases/toy_rep_d5 (16 shots match golden, 0 invalid, 0 cap hits, max 2 growth iterations)
+      work per shot: mean 71.5, p50 70, p99 91, p99.9 91, max 91
+kernel_tb: 4 / 4 cases PASS
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 1.2 seconds. CPU system time: 0.55 seconds. Elapsed time: 1.85 seconds; current allocated memory: 0.406 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.040 GB.
+INFO: [HLS 200-10] Analyzing design file '/users/sohamb1/qec/src/kernel/qec_decoder.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0.4 seconds. CPU system time: 0.92 seconds. Elapsed time: 1.8 seconds; current allocated memory: 1.043 GB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 1,172 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /users/sohamb1/qec/hls_prj/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,099 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details: /users/sohamb1/qec/hls_prj/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 795 instructions in the design after the 'Performance/Pipeline' phase of compilation. See the Design Size Report for more details: /users/sohamb1/qec/hls_prj/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 882 instructions in the design after the 'Optimizations' phase of compilation. See the Design Size Report for more details: /users/sohamb1/qec/hls_prj/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-178] Inlining function 'uf::find_root(int*, int, unsigned int&)' into 'uf::merge(uf::Workspace&, int, int)' (/users/sohamb1/qec/src/kernel/../uf_core.h:121:0)
+INFO: [HLS 214-178] Inlining function 'uf::Result::Result()' into 'uf::decode(uf::Graph const&, unsigned char const*, uf::Workspace&)' (/users/sohamb1/qec/src/kernel/../uf_core.h:137:0)
+INFO: [HLS 214-178] Inlining function 'uf::is_active(uf::Workspace const&, int)' into 'uf::decode(uf::Graph const&, unsigned char const*, uf::Workspace&)' (/users/sohamb1/qec/src/kernel/../uf_core.h:137:0)
+INFO: [HLS 214-178] Inlining function 'uf::find_root(int*, int, unsigned int&)' into 'uf::decode(uf::Graph const&, unsigned char const*, uf::Workspace&)' (/users/sohamb1/qec/src/kernel/../uf_core.h:137:0)
+INFO: [HLS 214-178] Inlining function 'uf::merge(uf::Workspace&, int, int)' into 'uf::decode(uf::Graph const&, unsigned char const*, uf::Workspace&)' (/users/sohamb1/qec/src/kernel/../uf_core.h:137:0)
+INFO: [HLS 214-178] Inlining function 'uf::build_adjacency(uf::Graph&)' into 'qec_decoder' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:36:0)
+INFO: [HLS 214-115] Multiple burst writes of variable length and bit width 64 has been inferred on bundle 'gmem3'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:80:26)
+INFO: [HLS 214-115] Multiple burst writes of variable length and bit width 32 in loop 'VITIS_LOOP_80_1'(/users/sohamb1/qec/src/kernel/qec_decoder.cpp:80:26) has been inferred on bundle 'gmem2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:80:26)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.35 seconds. CPU system time: 0.86 seconds. Elapsed time: 7.32 seconds; current allocated memory: 1.044 GB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 1.044 GB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.046 GB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.046 GB.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_147_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:147) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_159_2' (/users/sohamb1/qec/src/kernel/../uf_core.h:159) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_170_4' (/users/sohamb1/qec/src/kernel/../uf_core.h:170) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_113_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:113) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_113_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:113) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_198_6' (/users/sohamb1/qec/src/kernel/../uf_core.h:198) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_113_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:113) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_113_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:113) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_219_8' (/users/sohamb1/qec/src/kernel/../uf_core.h:219) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_237_11' (/users/sohamb1/qec/src/kernel/../uf_core.h:237) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_249_12' (/users/sohamb1/qec/src/kernel/../uf_core.h:249) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_263_13' (/users/sohamb1/qec/src/kernel/../uf_core.h:263) in function 'uf::decode' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'load_edges' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:68) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_65_1' (/users/sohamb1/qec/src/kernel/../uf_core.h:65) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_66_2' (/users/sohamb1/qec/src/kernel/../uf_core.h:66) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_70_3' (/users/sohamb1/qec/src/kernel/../uf_core.h:70) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_72_4' (/users/sohamb1/qec/src/kernel/../uf_core.h:72) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_73_5' (/users/sohamb1/qec/src/kernel/../uf_core.h:73) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_80_1' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:80) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'unpack' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:93) in function 'qec_decoder' automatically.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:147:23) to (/users/sohamb1/qec/src/kernel/../uf_core.h:147:23) in function 'uf::decode'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:170:27) to (/users/sohamb1/qec/src/kernel/../uf_core.h:170:27) in function 'uf::decode'... converting 4 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:132:48) to (/users/sohamb1/qec/src/kernel/../uf_core.h:184:17) in function 'uf::decode'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:219:23) to (/users/sohamb1/qec/src/kernel/../uf_core.h:219:23) in function 'uf::decode'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:240:32) to (/users/sohamb1/qec/src/kernel/../uf_core.h:241:21) in function 'uf::decode'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/users/sohamb1/qec/src/kernel/../uf_core.h:253:24) to (/users/sohamb1/qec/src/kernel/../uf_core.h:255:13) in function 'uf::decode'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'qec_decoder' (/users/sohamb1/qec/src/kernel/../uf_core.h:35:22)...9 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.21 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.23 seconds; current allocated memory: 1.071 GB.
+WARNING: [XFORM 203-561] Updating loop upper bound from -1 to 16383 for loop 'VITIS_LOOP_198_6' in function 'uf::decode'.
+WARNING: [XFORM 203-561] Updating loop upper bound from -1 to 16383 for loop 'VITIS_LOOP_207_7' in function 'uf::decode'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_176_5' (/users/sohamb1/qec/src/kernel/../uf_core.h:176:27) in function 'uf::decode' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_207_7' (/users/sohamb1/qec/src/kernel/../uf_core.h:207:27) in function 'uf::decode' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_167_3' (/users/sohamb1/qec/src/kernel/../uf_core.h:167:23) in function 'uf::decode' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_234_10' (/users/sohamb1/qec/src/kernel/../uf_core.h:234:28) in function 'uf::decode' the outer loop is not a perfect loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_227_9' (/users/sohamb1/qec/src/kernel/../uf_core.h:227:23) in function 'uf::decode' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'decode_shots' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:90:5) in function 'qec_decoder' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-960.html
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.2 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.26 seconds; current allocated memory: 1.262 GB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'qec_decoder' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_load_edges' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_edges'.
+WARNING: [HLS 200-885] The II Violation in module 'qec_decoder_Pipeline_load_edges' (loop 'load_edges'): Unable to schedule bus request operation ('gmem0_load_2_req', /users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) on port 'gmem0' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'qec_decoder_Pipeline_load_edges' (loop 'load_edges'): Unable to schedule bus request operation ('gmem0_load_3_req', /users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) on port 'gmem0' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'qec_decoder_Pipeline_load_edges' (loop 'load_edges'): Unable to schedule bus request operation ('gmem0_load_4_req', /users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) on port 'gmem0' (/users/sohamb1/qec/src/kernel/qec_decoder.cpp:70) due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 4, Depth = 77, loop 'load_edges'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.39 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.45 seconds; current allocated memory: 1.264 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.68 seconds. CPU system time: 0 seconds. Elapsed time: 0.68 seconds; current allocated memory: 1.264 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_65_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_65_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'VITIS_LOOP_65_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 1.266 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 1.266 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_66_2'.
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' (loop 'VITIS_LOOP_66_2'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation ('g_adj_off_addr_write_ln67', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln67_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'g_adj_off' and 'load' operation ('g_adj_off_load_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'g_adj_off'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' (loop 'VITIS_LOOP_66_2'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation ('g_adj_off_addr_write_ln67', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln67_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'g_adj_off' and 'load' operation ('g_adj_off_load_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'g_adj_off'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' (loop 'VITIS_LOOP_66_2'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation ('g_adj_off_addr_write_ln67', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln67_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'g_adj_off' and 'load' operation ('g_adj_off_load_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'g_adj_off'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' (loop 'VITIS_LOOP_66_2'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation ('g_adj_off_addr_1_write_ln68', /users/sohamb1/qec/src/kernel/../uf_core.h:68->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln68_2', /users/sohamb1/qec/src/kernel/../uf_core.h:68->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'g_adj_off' and 'load' operation ('g_adj_off_load_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'g_adj_off'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' (loop 'VITIS_LOOP_66_2'): Unable to enforce a carried dependence constraint (II = 7, distance = 1, offset = 1) between 'store' operation ('g_adj_off_addr_1_write_ln68', /users/sohamb1/qec/src/kernel/../uf_core.h:68->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln68_2', /users/sohamb1/qec/src/kernel/../uf_core.h:68->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'g_adj_off' and 'load' operation ('g_adj_off_load_1', /users/sohamb1/qec/src/kernel/../uf_core.h:67->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'g_adj_off'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 8, Depth = 10, loop 'VITIS_LOOP_66_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 1.266 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 1.266 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_70_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_70_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 4, loop 'VITIS_LOOP_70_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.266 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 1.266 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_72_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_72_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_72_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.266 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 1.266 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_73_5'.
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' (loop 'VITIS_LOOP_73_5'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation ('fill_addr_write_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'fill' and 'load' operation ('fill_load', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'fill'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' (loop 'VITIS_LOOP_73_5'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation ('fill_addr_write_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'fill' and 'load' operation ('fill_load', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'fill'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' (loop 'VITIS_LOOP_73_5'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation ('fill_addr_write_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln74', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'fill' and 'load' operation ('fill_load', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'fill'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' (loop 'VITIS_LOOP_73_5'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation ('fill_addr_1_write_ln75', /users/sohamb1/qec/src/kernel/../uf_core.h:75->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln75', /users/sohamb1/qec/src/kernel/../uf_core.h:75->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'fill' and 'load' operation ('fill_load', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'fill'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' (loop 'VITIS_LOOP_73_5'): Unable to enforce a carried dependence constraint (II = 7, distance = 1, offset = 1) between 'store' operation ('fill_addr_1_write_ln75', /users/sohamb1/qec/src/kernel/../uf_core.h:75->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) of variable 'add_ln75', /users/sohamb1/qec/src/kernel/../uf_core.h:75->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75 on array 'fill' and 'load' operation ('fill_load', /users/sohamb1/qec/src/kernel/../uf_core.h:74->/users/sohamb1/qec/src/kernel/qec_decoder.cpp:75) on array 'fill'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 8, Depth = 10, loop 'VITIS_LOOP_73_5'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 1.267 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 1.267 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.267 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 1.267 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder_Pipeline_unpack' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'unpack'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 74, loop 'unpack'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.3 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 1.267 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.66 seconds. CPU system time: 0 seconds. Elapsed time: 0.66 seconds; current allocated memory: 1.267 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_147_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_147_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_147_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 1.268 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 1.268 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_159_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_159_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'VITIS_LOOP_159_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.269 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 1.269 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_170_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_170_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_170_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.269 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 1.269 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_113_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_113_1'.
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:179)) in the first pipeline iteration (II = 1 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:179)) in the first pipeline iteration (II = 2 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 5, loop 'VITIS_LOOP_113_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.269 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.269 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_113_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_113_1'.
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:180)) in the first pipeline iteration (II = 1 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:180)) in the first pipeline iteration (II = 2 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 5, loop 'VITIS_LOOP_113_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.270 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.270 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_198_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_198_6'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 6, loop 'VITIS_LOOP_198_6'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 1.270 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.270 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_113_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_113_1'.
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:122->/users/sohamb1/qec/src/kernel/../uf_core.h:208)) in the first pipeline iteration (II = 1 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:122->/users/sohamb1/qec/src/kernel/../uf_core.h:208)) in the first pipeline iteration (II = 2 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 5, loop 'VITIS_LOOP_113_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.271 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.271 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_113_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_113_1'.
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:123->/users/sohamb1/qec/src/kernel/../uf_core.h:208)) in the first pipeline iteration (II = 1 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation ('icmp_ln113', /users/sohamb1/qec/src/kernel/../uf_core.h:113->/users/sohamb1/qec/src/kernel/../uf_core.h:123->/users/sohamb1/qec/src/kernel/../uf_core.h:208)) in the first pipeline iteration (II = 2 cycles).
+Resolution: For help on HLS 200-878 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-878.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 5, loop 'VITIS_LOOP_113_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.271 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.271 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_219_8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_219_8'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_219_8'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 1.271 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 1.271 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_237_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_237_11'.
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_237_11' (loop 'VITIS_LOOP_237_11'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation ('ws_visited_addr_write_ln242', /users/sohamb1/qec/src/kernel/../uf_core.h:242) of constant 1 on array 'ws_visited' and 'load' operation ('ws_visited_load', /users/sohamb1/qec/src/kernel/../uf_core.h:241) on array 'ws_visited'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 2, Depth = 9, loop 'VITIS_LOOP_237_11'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 1.272 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 1.272 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_249_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_249_12'.
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_249_12' (loop 'VITIS_LOOP_249_12'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation ('ws_check_addr_write_ln258', /users/sohamb1/qec/src/kernel/../uf_core.h:258) of variable 'xor_ln258', /users/sohamb1/qec/src/kernel/../uf_core.h:258 on array 'ws_check' and 'load' operation ('ws_check_load', /users/sohamb1/qec/src/kernel/../uf_core.h:258) on array 'ws_check'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_249_12' (loop 'VITIS_LOOP_249_12'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation ('ws_check_addr_write_ln258', /users/sohamb1/qec/src/kernel/../uf_core.h:258) of variable 'xor_ln258', /users/sohamb1/qec/src/kernel/../uf_core.h:258 on array 'ws_check' and 'load' operation ('ws_check_load', /users/sohamb1/qec/src/kernel/../uf_core.h:258) on array 'ws_check'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_249_12' (loop 'VITIS_LOOP_249_12'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation ('ws_check_addr_1_write_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259) of variable 'xor_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259 on array 'ws_check' and 'load' operation ('ws_check_load', /users/sohamb1/qec/src/kernel/../uf_core.h:258) on array 'ws_check'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_249_12' (loop 'VITIS_LOOP_249_12'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation ('ws_check_addr_1_write_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259) of variable 'xor_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259 on array 'ws_check' and 'load' operation ('ws_check_load', /users/sohamb1/qec/src/kernel/../uf_core.h:258) on array 'ws_check'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'decode_Pipeline_VITIS_LOOP_249_12' (loop 'VITIS_LOOP_249_12'): Unable to enforce a carried dependence constraint (II = 5, distance = 1, offset = 1) between 'store' operation ('ws_check_addr_1_write_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259) of variable 'xor_ln259', /users/sohamb1/qec/src/kernel/../uf_core.h:259 on array 'ws_check' and 'load' operation ('ws_check_load', /users/sohamb1/qec/src/kernel/../uf_core.h:258) on array 'ws_check'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 6, Depth = 13, loop 'VITIS_LOOP_249_12'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.2 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 1.273 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 1.273 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode_Pipeline_VITIS_LOOP_263_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_263_13'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_263_13'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.273 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 1.273 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'decode' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.67 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.68 seconds; current allocated memory: 1.276 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.85 seconds. CPU system time: 0 seconds. Elapsed time: 0.85 seconds; current allocated memory: 1.276 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qec_decoder' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.11 seconds. CPU system time: 0 seconds. Elapsed time: 1.11 seconds; current allocated memory: 1.277 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.14 seconds. CPU system time: 0 seconds. Elapsed time: 2.14 seconds; current allocated memory: 1.277 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_load_edges' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_load_edges' pipeline 'load_edges' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_load_edges'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.38 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.39 seconds; current allocated memory: 1.279 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_65_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_65_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.28 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.29 seconds; current allocated memory: 1.281 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_66_2' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_VITIS_LOOP_66_2' pipeline 'VITIS_LOOP_66_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_66_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 1.282 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_70_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_70_3' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_VITIS_LOOP_70_3' pipeline 'VITIS_LOOP_70_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_70_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.283 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_72_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_VITIS_LOOP_72_4' pipeline 'VITIS_LOOP_72_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_72_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.284 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_73_5' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_VITIS_LOOP_73_5' pipeline 'VITIS_LOOP_73_5' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_73_5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 1.285 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_VITIS_LOOP_80_1' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem2_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'qec_decoder_Pipeline_VITIS_LOOP_80_1/m_axi_gmem3_BREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_VITIS_LOOP_80_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.12 seconds; current allocated memory: 1.286 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder_Pipeline_unpack' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qec_decoder_Pipeline_unpack' pipeline 'unpack' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder_Pipeline_unpack'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.288 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_147_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_147_1' pipeline 'VITIS_LOOP_147_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_147_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 1.290 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_159_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_159_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.291 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_170_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_170_4' pipeline 'VITIS_LOOP_170_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_170_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 1.292 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_113_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_113_1' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_113_1' pipeline 'VITIS_LOOP_113_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_113_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.293 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_113_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_113_1' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_113_11' pipeline 'VITIS_LOOP_113_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_113_11'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.294 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_198_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_198_6' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_198_6' pipeline 'VITIS_LOOP_198_6' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_2ns_32_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_198_6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 1.295 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_113_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_113_1' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_113_12' pipeline 'VITIS_LOOP_113_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_113_12'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 1.297 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_113_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_113_1' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_113_13' pipeline 'VITIS_LOOP_113_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_113_13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.298 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_219_8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_219_8' pipeline 'VITIS_LOOP_219_8' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_219_8'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 1.299 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_237_11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_237_11' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_237_11' pipeline 'VITIS_LOOP_237_11' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_237_11'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 1.300 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_249_12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [HLS 200-2049] Adding the rewind optimization to the pipelined process 'VITIS_LOOP_249_12' with inout ports inside a dataflow region can result in the creation of loop-carried dependencies and errors. Use caution when adding the rewind optimization to such loops.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_249_12' pipeline 'VITIS_LOOP_249_12' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_249_12'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 1.302 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode_Pipeline_VITIS_LOOP_263_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'decode_Pipeline_VITIS_LOOP_263_13' pipeline 'VITIS_LOOP_263_13' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode_Pipeline_VITIS_LOOP_263_13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 1.303 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'decode' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'udiv_32ns_2ns_32_36_seq_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'decode'.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_parent_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_size_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_odd_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_support_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_grown_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_rate_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_just_grown_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_visited_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_par_edge_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_decode_ws_residual_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 1.308 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qec_decoder' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/gmem0' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/gmem1' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/gmem2' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/gmem3' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/graph' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/dets' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/pred_r' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/info' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/num_shots' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qec_decoder/load_graph' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'qec_decoder' to 's_axilite & ap_ctrl_chain'.
+WARNING: [RTGEN 206-101] Register 'graph_ok' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_num_det' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_num_edges' is power-on initialization.
+INFO: [RTGEN 206-100] Bundling port 'graph', 'dets', 'pred_r', 'info', 'num_shots', 'load_graph' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mul_31ns_28s_32_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qec_decoder'.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_g_eu_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_g_w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_g_adj_off_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_g_adj_edge_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_defect_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qec_decoder_fill_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.55 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.59 seconds; current allocated memory: 1.319 GB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1.32 seconds. CPU system time: 0.05 seconds. Elapsed time: 1.39 seconds; current allocated memory: 1.325 GB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.45 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.46 seconds; current allocated memory: 1.337 GB.
+INFO: [VHDL 208-304] Generating VHDL RTL for qec_decoder.
+INFO: [VLOG 209-307] Generating Verilog RTL for qec_decoder.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 411.37 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 18.54 seconds. CPU system time: 2.22 seconds. Elapsed time: 25.42 seconds; current allocated memory: 304.703 MB.
+INFO: [HLS 200-1510] Running: cosim_design -trace_level none -argv --per-shot 200 --work-csv /users/sohamb1/qec/results/cosim_work_d3.csv /users/sohamb1/qec/tests/cases/surf_z_d3_p0.01_n100000 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/fpga/Xilinx/Vitis_HLS/2023.1/tps/lnx64/gcc-8.3.0/bin/g++"
+   Compiling apatb_qec_decoder.cpp
+   Compiling qec_decoder.cpp_pre.cpp.tb.cpp
+   Compiling tb.cpp_pre.cpp.tb.cpp
+   Compiling apatb_qec_decoder_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+PASS  /users/sohamb1/qec/tests/cases/surf_z_d3_p0.01_n100000 (200 shots, one per call, match golden, 0 invalid, 0 cap hits, max 5 growth iterations)
+      work per shot: mean 644.4, p50 543, p99 1697, p99.9 1711, max 1711
+kernel_tb: 1 / 1 cases PASS
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2023.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /fpga/Xilinx/Vivado/2023.1/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_qec_decoder_top glbl -Oenable_linking_all_libraries -prj qec_decoder.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_15 -L floating_point_v7_0_20 --lib ieee_proposed=./ieee_proposed -s qec_decoder 
+Multi-threading is on. Using 6 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by Xilinx, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_grown_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_grown_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_par_edge_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_par_edge_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_65_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_65_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_147_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_147_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_unpack.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_113_13.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_113_13
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_visited_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_visited_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_gmem0_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_load
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_store
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_read
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_write
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_srl
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem0_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_mul_31ns_28s_32_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_mul_31ns_28s_32_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_113_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_113_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_73_5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_73_5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_198_6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_198_6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_249_12.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_249_12
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_g_adj_off_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_g_adj_off_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_parent_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_parent_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_odd_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_odd_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_g_eu_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_g_eu_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_170_4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_170_4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_fill_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_fill_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_gmem1_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_load
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_store
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_read
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_write
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_srl
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem1_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_237_11.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_237_11
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_263_13.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_263_13
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_qec_decoder_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_72_4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_72_4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_66_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_66_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_70_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_70_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_g_adj_edge_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_g_adj_edge_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_gmem3_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_load
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_store
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_read
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_write
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_srl
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem3_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_113_11.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_113_11
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_just_grown_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_just_grown_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_g_w_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_g_w_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_159_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_159_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/AESL_axi_master_gmem0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_gmem0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/AESL_axi_master_gmem2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_gmem2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_rate_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_rate_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_udiv_32ns_2ns_32_36_seq_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_udiv_32ns_2ns_32_36_seq_1_divseq
+INFO: [VRFC 10-311] analyzing module qec_decoder_udiv_32ns_2ns_32_36_seq_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_219_8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_219_8
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/AESL_axi_master_gmem3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_gmem3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_load_edges.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_load_edges
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_defect_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_defect_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_residual_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_residual_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_gmem2_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_load
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_store
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_read
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_write
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_srl
+INFO: [VRFC 10-311] analyzing module qec_decoder_gmem2_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_mul_32s_2ns_32_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_mul_32s_2ns_32_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_Pipeline_VITIS_LOOP_113_12.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_Pipeline_VITIS_LOOP_113_12
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_support_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_support_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_80_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_qec_decoder_Pipeline_VITIS_LOOP_80_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/AESL_axi_master_gmem1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_gmem1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder_decode_ws_size_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qec_decoder_decode_ws_size_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.qec_decoder_g_eu_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.qec_decoder_g_w_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.qec_decoder_g_adj_off_RAM_AUTO_1...
+Compiling module xil_defaultlib.qec_decoder_g_adj_edge_RAM_AUTO_...
+Compiling module xil_defaultlib.qec_decoder_defect_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.qec_decoder_fill_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.qec_decoder_flow_control_loop_pi...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_qec_decoder_Pipeline...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_parent_RAM...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_size_RAM_A...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_odd_RAM_AU...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_support_RA...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_grown_RAM_...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_rate_RAM_A...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_just_grown...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_visited_RA...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_par_edge_R...
+Compiling module xil_defaultlib.qec_decoder_decode_ws_residual_R...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_mul_32s_2ns_32_2_1(N...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_decode_Pipeline_VITI...
+Compiling module xil_defaultlib.qec_decoder_udiv_32ns_2ns_32_36_...
+Compiling module xil_defaultlib.qec_decoder_udiv_32ns_2ns_32_36_...
+Compiling module xil_defaultlib.qec_decoder_decode
+Compiling module xil_defaultlib.qec_decoder_control_s_axi
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_store(NU...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_load(NUM...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_burst_co...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_throttle...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_write(CO...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi_read(C_U...
+Compiling module xil_defaultlib.qec_decoder_gmem0_m_axi(CONSERVA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_store(NU...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_load(NUM...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_burst_co...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_throttle...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_write(CO...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi_read(C_U...
+Compiling module xil_defaultlib.qec_decoder_gmem1_m_axi(CONSERVA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_store(NU...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_load(NUM...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_burst_co...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_throttle...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_write(CO...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi_read(C_U...
+Compiling module xil_defaultlib.qec_decoder_gmem2_m_axi(CONSERVA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_store(NU...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_mem(MEM_...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(MEM...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_load(NUM...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_burst_co...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_srl(DATA...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_fifo(DAT...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_throttle...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_write(CO...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_reg_slic...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi_read(C_U...
+Compiling module xil_defaultlib.qec_decoder_gmem3_m_axi(CONSERVA...
+Compiling module xil_defaultlib.qec_decoder_mul_31ns_28s_32_2_1(...
+Compiling module xil_defaultlib.qec_decoder
+Compiling module xil_defaultlib.AESL_axi_master_gmem0
+Compiling module xil_defaultlib.AESL_axi_master_gmem1
+Compiling module xil_defaultlib.AESL_axi_master_gmem2
+Compiling module xil_defaultlib.AESL_axi_master_gmem3
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=233)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=92)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=4)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=8)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=3)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=6)
+Compiling module xil_defaultlib.upc_loop_intf
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_qec_decoder_top
+Compiling module work.glbl
+Built simulation snapshot qec_decoder
+
+****** xsim v2023.1 (64-bit)
+  **** SW Build 3865809 on Sun May  7 15:04:56 MDT 2023
+  **** IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+  **** SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/qec_decoder/xsim_script.tcl
+# xsim {qec_decoder} -autoloadwcfg -tclbatch {qec_decoder.tcl}
+Time resolution is 1 ps
+source qec_decoder.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 201 [n/a] @ "119000"
+// RTL Simulation : 1 / 201 [n/a] @ "9868000"
+// RTL Simulation : 2 / 201 [n/a] @ "18529000"
+// RTL Simulation : 3 / 201 [n/a] @ "41712000"
+// RTL Simulation : 4 / 201 [n/a] @ "63251000"
+// RTL Simulation : 5 / 201 [n/a] @ "82546000"
+// RTL Simulation : 6 / 201 [n/a] @ "99076000"
+// RTL Simulation : 7 / 201 [n/a] @ "114604000"
+// RTL Simulation : 8 / 201 [n/a] @ "131815000"
+// RTL Simulation : 9 / 201 [n/a] @ "142693000"
+// RTL Simulation : 10 / 201 [n/a] @ "158421000"
+// RTL Simulation : 11 / 201 [n/a] @ "159480000"
+// RTL Simulation : 12 / 201 [n/a] @ "167913000"
+// RTL Simulation : 13 / 201 [n/a] @ "184563000"
+// RTL Simulation : 14 / 201 [n/a] @ "193718000"
+// RTL Simulation : 15 / 201 [n/a] @ "233294000"
+// RTL Simulation : 16 / 201 [n/a] @ "249423000"
+// RTL Simulation : 17 / 201 [n/a] @ "257576000"
+// RTL Simulation : 18 / 201 [n/a] @ "265729000"
+// RTL Simulation : 19 / 201 [n/a] @ "273521000"
+// RTL Simulation : 20 / 201 [n/a] @ "281674000"
+// RTL Simulation : 21 / 201 [n/a] @ "282733000"
+// RTL Simulation : 22 / 201 [n/a] @ "300385000"
+// RTL Simulation : 23 / 201 [n/a] @ "324008000"
+// RTL Simulation : 24 / 201 [n/a] @ "361219000"
+// RTL Simulation : 25 / 201 [n/a] @ "384322000"
+// RTL Simulation : 26 / 201 [n/a] @ "385381000"
+// RTL Simulation : 27 / 201 [n/a] @ "418103000"
+// RTL Simulation : 28 / 201 [n/a] @ "426536000"
+// RTL Simulation : 29 / 201 [n/a] @ "427595000"
+// RTL Simulation : 30 / 201 [n/a] @ "438594000"
+// RTL Simulation : 31 / 201 [n/a] @ "439653000"
+// RTL Simulation : 32 / 201 [n/a] @ "454860000"
+// RTL Simulation : 33 / 201 [n/a] @ "470067000"
+// RTL Simulation : 34 / 201 [n/a] @ "493690000"
+// RTL Simulation : 35 / 201 [n/a] @ "536232000"
+// RTL Simulation : 36 / 201 [n/a] @ "544986000"
+// RTL Simulation : 37 / 201 [n/a] @ "563119000"
+// RTL Simulation : 38 / 201 [n/a] @ "564178000"
+// RTL Simulation : 39 / 201 [n/a] @ "565237000"
+// RTL Simulation : 40 / 201 [n/a] @ "574391000"
+// RTL Simulation : 41 / 201 [n/a] @ "597494000"
+// RTL Simulation : 42 / 201 [n/a] @ "615146000"
+// RTL Simulation : 43 / 201 [n/a] @ "643940000"
+// RTL Simulation : 44 / 201 [n/a] @ "667724000"
+// RTL Simulation : 45 / 201 [n/a] @ "676479000"
+// RTL Simulation : 46 / 201 [n/a] @ "692928000"
+// RTL Simulation : 47 / 201 [n/a] @ "693987000"
+// RTL Simulation : 48 / 201 [n/a] @ "709074000"
+// RTL Simulation : 49 / 201 [n/a] @ "717828000"
+// RTL Simulation : 50 / 201 [n/a] @ "725860000"
+// RTL Simulation : 51 / 201 [n/a] @ "740426000"
+// RTL Simulation : 52 / 201 [n/a] @ "755874000"
+// RTL Simulation : 53 / 201 [n/a] @ "781021000"
+// RTL Simulation : 54 / 201 [n/a] @ "796308000"
+// RTL Simulation : 55 / 201 [n/a] @ "797367000"
+// RTL Simulation : 56 / 201 [n/a] @ "811932000"
+// RTL Simulation : 57 / 201 [n/a] @ "820286000"
+// RTL Simulation : 58 / 201 [n/a] @ "821344000"
+// RTL Simulation : 59 / 201 [n/a] @ "829377000"
+// RTL Simulation : 60 / 201 [n/a] @ "837169000"
+// RTL Simulation : 61 / 201 [n/a] @ "838228000"
+// RTL Simulation : 62 / 201 [n/a] @ "859487000"
+// RTL Simulation : 63 / 201 [n/a] @ "868522000"
+// RTL Simulation : 64 / 201 [n/a] @ "886054000"
+// RTL Simulation : 65 / 201 [n/a] @ "915369000"
+// RTL Simulation : 66 / 201 [n/a] @ "931257000"
+// RTL Simulation : 67 / 201 [n/a] @ "946184000"
+// RTL Simulation : 68 / 201 [n/a] @ "947242000"
+// RTL Simulation : 69 / 201 [n/a] @ "986377000"
+// RTL Simulation : 70 / 201 [n/a] @ "1001905000"
+// RTL Simulation : 71 / 201 [n/a] @ "1002964000"
+// RTL Simulation : 72 / 201 [n/a] @ "1018331000"
+// RTL Simulation : 73 / 201 [n/a] @ "1033297000"
+// RTL Simulation : 74 / 201 [n/a] @ "1043695000"
+// RTL Simulation : 75 / 201 [n/a] @ "1082910000"
+// RTL Simulation : 76 / 201 [n/a] @ "1100642000"
+// RTL Simulation : 77 / 201 [n/a] @ "1101701000"
+// RTL Simulation : 78 / 201 [n/a] @ "1125284000"
+// RTL Simulation : 79 / 201 [n/a] @ "1126343000"
+// RTL Simulation : 80 / 201 [n/a] @ "1151089000"
+// RTL Simulation : 81 / 201 [n/a] @ "1152148000"
+// RTL Simulation : 82 / 201 [n/a] @ "1166714000"
+// RTL Simulation : 83 / 201 [n/a] @ "1167773000"
+// RTL Simulation : 84 / 201 [n/a] @ "1183821000"
+// RTL Simulation : 85 / 201 [n/a] @ "1209449000"
+// RTL Simulation : 86 / 201 [n/a] @ "1217802000"
+// RTL Simulation : 87 / 201 [n/a] @ "1236817000"
+// RTL Simulation : 88 / 201 [n/a] @ "1237876000"
+// RTL Simulation : 89 / 201 [n/a] @ "1255808000"
+// RTL Simulation : 90 / 201 [n/a] @ "1264963000"
+// RTL Simulation : 91 / 201 [n/a] @ "1266022000"
+// RTL Simulation : 92 / 201 [n/a] @ "1274055000"
+// RTL Simulation : 93 / 201 [n/a] @ "1288620000"
+// RTL Simulation : 94 / 201 [n/a] @ "1304829000"
+// RTL Simulation : 95 / 201 [n/a] @ "1335507000"
+// RTL Simulation : 96 / 201 [n/a] @ "1346386000"
+// RTL Simulation : 97 / 201 [n/a] @ "1379148000"
+// RTL Simulation : 98 / 201 [n/a] @ "1380207000"
+// RTL Simulation : 99 / 201 [n/a] @ "1398620000"
+// RTL Simulation : 100 / 201 [n/a] @ "1414188000"
+// RTL Simulation : 101 / 201 [n/a] @ "1432080000"
+// RTL Simulation : 102 / 201 [n/a] @ "1440273000"
+// RTL Simulation : 103 / 201 [n/a] @ "1449669000"
+// RTL Simulation : 104 / 201 [n/a] @ "1468683000"
+// RTL Simulation : 105 / 201 [n/a] @ "1483409000"
+// RTL Simulation : 106 / 201 [n/a] @ "1502304000"
+// RTL Simulation : 107 / 201 [n/a] @ "1525126000"
+// RTL Simulation : 108 / 201 [n/a] @ "1533880000"
+// RTL Simulation : 109 / 201 [n/a] @ "1534939000"
+// RTL Simulation : 110 / 201 [n/a] @ "1535998000"
+// RTL Simulation : 111 / 201 [n/a] @ "1557938000"
+// RTL Simulation : 112 / 201 [n/a] @ "1568736000"
+// RTL Simulation : 113 / 201 [n/a] @ "1583943000"
+// RTL Simulation : 114 / 201 [n/a] @ "1599150000"
+// RTL Simulation : 115 / 201 [n/a] @ "1607504000"
+// RTL Simulation : 116 / 201 [n/a] @ "1608562000"
+// RTL Simulation : 117 / 201 [n/a] @ "1609621000"
+// RTL Simulation : 118 / 201 [n/a] @ "1618496000"
+// RTL Simulation : 119 / 201 [n/a] @ "1633943000"
+// RTL Simulation : 120 / 201 [n/a] @ "1642577000"
+// RTL Simulation : 121 / 201 [n/a] @ "1658505000"
+// RTL Simulation : 122 / 201 [n/a] @ "1667540000"
+// RTL Simulation : 123 / 201 [n/a] @ "1683028000"
+// RTL Simulation : 124 / 201 [n/a] @ "1697874000"
+// RTL Simulation : 125 / 201 [n/a] @ "1698933000"
+// RTL Simulation : 126 / 201 [n/a] @ "1708969000"
+// RTL Simulation : 127 / 201 [n/a] @ "1724858000"
+// RTL Simulation : 128 / 201 [n/a] @ "1734975000"
+// RTL Simulation : 129 / 201 [n/a] @ "1736033000"
+// RTL Simulation : 130 / 201 [n/a] @ "1744186000"
+// RTL Simulation : 131 / 201 [n/a] @ "1766888000"
+// RTL Simulation : 132 / 201 [n/a] @ "1767947000"
+// RTL Simulation : 133 / 201 [n/a] @ "1776100000"
+// RTL Simulation : 134 / 201 [n/a] @ "1777159000"
+// RTL Simulation : 135 / 201 [n/a] @ "1800382000"
+// RTL Simulation : 136 / 201 [n/a] @ "1810018000"
+// RTL Simulation : 137 / 201 [n/a] @ "1811077000"
+// RTL Simulation : 138 / 201 [n/a] @ "1819510000"
+// RTL Simulation : 139 / 201 [n/a] @ "1857723000"
+// RTL Simulation : 140 / 201 [n/a] @ "1866477000"
+// RTL Simulation : 141 / 201 [n/a] @ "1875873000"
+// RTL Simulation : 142 / 201 [n/a] @ "1900659000"
+// RTL Simulation : 143 / 201 [n/a] @ "1918190000"
+// RTL Simulation : 144 / 201 [n/a] @ "1926223000"
+// RTL Simulation : 145 / 201 [n/a] @ "1927282000"
+// RTL Simulation : 146 / 201 [n/a] @ "1942729000"
+// RTL Simulation : 147 / 201 [n/a] @ "1943788000"
+// RTL Simulation : 148 / 201 [n/a] @ "1959837000"
+// RTL Simulation : 149 / 201 [n/a] @ "1967990000"
+// RTL Simulation : 150 / 201 [n/a] @ "1984119000"
+// RTL Simulation : 151 / 201 [n/a] @ "1985177000"
+// RTL Simulation : 152 / 201 [n/a] @ "1993250000"
+// RTL Simulation : 153 / 201 [n/a] @ "2016433000"
+// RTL Simulation : 154 / 201 [n/a] @ "2017492000"
+// RTL Simulation : 155 / 201 [n/a] @ "2041998000"
+// RTL Simulation : 156 / 201 [n/a] @ "2058207000"
+// RTL Simulation : 157 / 201 [n/a] @ "2065999000"
+// RTL Simulation : 158 / 201 [n/a] @ "2074512000"
+// RTL Simulation : 159 / 201 [n/a] @ "2075571000"
+// RTL Simulation : 160 / 201 [n/a] @ "2083604000"
+// RTL Simulation : 161 / 201 [n/a] @ "2084663000"
+// RTL Simulation : 162 / 201 [n/a] @ "2098988000"
+// RTL Simulation : 163 / 201 [n/a] @ "2100047000"
+// RTL Simulation : 164 / 201 [n/a] @ "2124192000"
+// RTL Simulation : 165 / 201 [n/a] @ "2141843000"
+// RTL Simulation : 166 / 201 [n/a] @ "2165347000"
+// RTL Simulation : 167 / 201 [n/a] @ "2180554000"
+// RTL Simulation : 168 / 201 [n/a] @ "2189509000"
+// RTL Simulation : 169 / 201 [n/a] @ "2223152000"
+// RTL Simulation : 170 / 201 [n/a] @ "2238600000"
+// RTL Simulation : 171 / 201 [n/a] @ "2246633000"
+// RTL Simulation : 172 / 201 [n/a] @ "2262321000"
+// RTL Simulation : 173 / 201 [n/a] @ "2263379000"
+// RTL Simulation : 174 / 201 [n/a] @ "2264438000"
+// RTL Simulation : 175 / 201 [n/a] @ "2279806000"
+// RTL Simulation : 176 / 201 [n/a] @ "2289441000"
+// RTL Simulation : 177 / 201 [n/a] @ "2326813000"
+// RTL Simulation : 178 / 201 [n/a] @ "2340938000"
+// RTL Simulation : 179 / 201 [n/a] @ "2341996000"
+// RTL Simulation : 180 / 201 [n/a] @ "2380129000"
+// RTL Simulation : 181 / 201 [n/a] @ "2406839000"
+// RTL Simulation : 182 / 201 [n/a] @ "2407898000"
+// RTL Simulation : 183 / 201 [n/a] @ "2408957000"
+// RTL Simulation : 184 / 201 [n/a] @ "2417390000"
+// RTL Simulation : 185 / 201 [n/a] @ "2418449000"
+// RTL Simulation : 186 / 201 [n/a] @ "2435019000"
+// RTL Simulation : 187 / 201 [n/a] @ "2442811000"
+// RTL Simulation : 188 / 201 [n/a] @ "2467878000"
+// RTL Simulation : 189 / 201 [n/a] @ "2468936000"
+// RTL Simulation : 190 / 201 [n/a] @ "2476969000"
+// RTL Simulation : 191 / 201 [n/a] @ "2478028000"
+// RTL Simulation : 192 / 201 [n/a] @ "2479087000"
+// RTL Simulation : 193 / 201 [n/a] @ "2496217000"
+// RTL Simulation : 194 / 201 [n/a] @ "2511304000"
+// RTL Simulation : 195 / 201 [n/a] @ "2535008000"
+// RTL Simulation : 196 / 201 [n/a] @ "2542800000"
+// RTL Simulation : 197 / 201 [n/a] @ "2551955000"
+// RTL Simulation : 198 / 201 [n/a] @ "2568044000"
+// RTL Simulation : 199 / 201 [n/a] @ "2602129000"
+// RTL Simulation : 200 / 201 [n/a] @ "2610482000"
+// RTL Simulation : 201 / 201 [n/a] @ "2625489000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 2625508870 ps : File "/users/sohamb1/qec/hls_prj/sol1/sim/verilog/qec_decoder.autotb.v" Line 898
+run: Time (s): cpu = 00:00:00.03 ; elapsed = 00:01:47 . Memory (MB): peak = 1292.910 ; gain = 0.000 ; free physical = 48657 ; free virtual = 59651
+## quit
+INFO: xsimkernel Simulation Memory Usage: 124024 KB (Peak: 168292 KB), Simulation CPU Usage: 106860 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  2 14:55:22 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+PASS  /users/sohamb1/qec/tests/cases/surf_z_d3_p0.01_n100000 (200 shots, one per call, match golden, 0 invalid, 0 cap hits, max 5 growth iterations)
+      work per shot: mean 644.4, p50 543, p99 1697, p99.9 1711, max 1711
+kernel_tb: 1 / 1 cases PASS
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 143.75 seconds. CPU system time: 11.24 seconds. Elapsed time: 182.84 seconds; current allocated memory: 6.324 MB.
+INFO: [HLS 200-112] Total CPU user time: 165.83 seconds. Total CPU system time: 15.12 seconds. Total elapsed time: 214.19 seconds; peak allocated memory: 1.344 GB.
+INFO: [Common 17-206] Exiting vitis_hls at Mon Nov  2 14:55:23 2026...
+== Synthesis report summary (hls_prj/sol1/syn/report/qec_decoder_csynth.rpt)
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------+--------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+        |                                                 |                                      |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+        |                     Instance                    |                Module                |   min   |   max   |    min    |    max   | min |  max  |   Type  |
+        +-------------------------------------------------+--------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+        |grp_qec_decoder_Pipeline_load_edges_fu_376       |qec_decoder_Pipeline_load_edges       |       78|    32842|   0.260 us|  0.109 ms|   78|  32842|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_65_1_fu_396  |qec_decoder_Pipeline_VITIS_LOOP_65_1  |        5|        ?|  16.650 ns|         ?|    5|      ?|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_66_2_fu_403  |qec_decoder_Pipeline_VITIS_LOOP_66_2  |       11|        ?|  36.630 ns|         ?|   11|      ?|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_70_3_fu_414  |qec_decoder_Pipeline_VITIS_LOOP_70_3  |        6|        ?|  19.980 ns|         ?|    6|      ?|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_72_4_fu_422  |qec_decoder_Pipeline_VITIS_LOOP_72_4  |        5|        ?|  16.650 ns|         ?|    5|      ?|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_73_5_fu_430  |qec_decoder_Pipeline_VITIS_LOOP_73_5  |       14|        ?|  46.620 ns|         ?|   14|      ?|       no|
+        |grp_qec_decoder_Pipeline_VITIS_LOOP_80_1_fu_442  |qec_decoder_Pipeline_VITIS_LOOP_80_1  |        ?|        ?|          ?|         ?|    ?|      ?|       no|
+        |grp_qec_decoder_Pipeline_unpack_fu_453           |qec_decoder_Pipeline_unpack           |       75|     2122|   0.250 us|  7.066 us|   75|   2122|       no|
+        |grp_decode_fu_464                                |decode                                |        ?|        ?|          ?|         ?|    ?|      ?|       no|
+        +-------------------------------------------------+--------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+
+        * Loop: 
+        +----------------+---------+---------+----------+-----------+-----------+------------+----------+
+        |                |  Latency (cycles) | Iteration|  Initiation Interval  |    Trip    |          |
+        |    Loop Name   |   min   |   max   |  Latency |  achieved |   target  |    Count   | Pipelined|
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+------+---------+---------+-----+
+|         Name        | BRAM_18K|  DSP |    FF   |   LUT   | URAM|
++---------------------+---------+------+---------+---------+-----+
+|DSP                  |        -|     -|        -|        -|    -|
+|Expression           |        -|     -|        0|     1444|    -|
+|FIFO                 |        -|     -|        -|        -|    -|
+|Instance             |       48|     3|    10980|    15253|    3|
+|Memory               |       73|     -|        0|        0|    2|
+|Multiplexer          |        -|     -|        -|     2113|    -|
+|Register             |        -|     -|     1730|        -|    -|
++---------------------+---------+------+---------+---------+-----+
+|Total                |      121|     3|    12710|    18810|    5|
++---------------------+---------+------+---------+---------+-----+
+|Available SLR        |     1344|  3008|   869120|   434560|  320|
++---------------------+---------+------+---------+---------+-----+
+|Utilization SLR (%)  |        9|    ~0|        1|        4|    1|
++---------------------+---------+------+---------+---------+-----+
+|Available            |     4032|  9024|  2607360|  1303680|  960|
++---------------------+---------+------+---------+---------+-----+
+|Utilization (%)      |        3|    ~0|       ~0|        1|   ~0|
++---------------------+---------+------+---------+---------+-----+
+
++ Detail: 
+== Co-simulation report (hls_prj/sol1/sim/report/qec_decoder_cosim.rpt)
+Report time       : Mon Nov  2 02:55:23 PM MST 2026.
+Solution          : sol1.
+Simulation tool   : xsim.
+
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+
+|          |          |             Latency(Clock Cycles)             |              Interval(Clock Cycles)           | Total Execution Time |
++   RTL    +  Status  +-----------------------------------------------+-----------------------------------------------+    (Clock Cycles)    +
+|          |          |      min      |      avg      |      max      |      min      |      avg      |      max      |                      |
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+
+|      VHDL|        NA|             NA|             NA|             NA|             NA|             NA|             NA|                    NA|
+|   Verilog|      Pass|            322|           3915|          12742|            317|           3907|          12737|                786037|
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+

@@ -1,0 +1,45 @@
+== Mon Nov  2 05:03:53 PM MST 2026  pc164.project-progress.octfpga-pg0.cloudlab.umass.edu  step=run
+Starting QEC FPGA Host Application...
+Case tests/cases/rep_d3_p0.01_n100000: 8 detectors, 21 edges, 100000 shots
+Connected to device: xilinx_u280_gen3x16_xdma_base_1
+Loading bitstream: build/qec_decoder.xclbin
+Running the decoder kernel...
+Kernel time: 158236 us for 100000 shots (1.58236 us/shot, includes kernel launch)
+Max growth iterations: 4
+Total work: 6.19208e+06 inner-loop iterations (39.132 per us; compare with the clock rate)
+Invalid corrections: 0, cap hits: 0
+Shots that differ from golden: 0 / 100000
+PASS: FPGA output vs golden
+Starting QEC FPGA Host Application...
+Case tests/cases/surf_z_d3_p0.01_n100000: 24 detectors, 78 edges, 100000 shots
+Connected to device: xilinx_u280_gen3x16_xdma_base_1
+Loading bitstream: build/qec_decoder.xclbin
+Running the decoder kernel...
+Kernel time: 1.36057e+06 us for 100000 shots (13.6057 us/shot, includes kernel launch)
+Max growth iterations: 8
+Total work: 6.77288e+07 inner-loop iterations (49.7799 per us; compare with the clock rate)
+Invalid corrections: 0, cap hits: 0
+Shots that differ from golden: 0 / 100000
+PASS: FPGA output vs golden
+Starting QEC FPGA Host Application...
+Case tests/cases/toy_rep_d3: 2 detectors, 3 edges, 4 shots
+Connected to device: xilinx_u280_gen3x16_xdma_base_1
+Loading bitstream: build/qec_decoder.xclbin
+Running the decoder kernel...
+Kernel time: 71.555 us for 4 shots (17.8888 us/shot, includes kernel launch)
+Max growth iterations: 1
+Total work: 126 inner-loop iterations (1.76088 per us; compare with the clock rate)
+Invalid corrections: 0, cap hits: 0
+Shots that differ from golden: 0 / 4
+PASS: FPGA output vs golden
+Starting QEC FPGA Host Application...
+Case tests/cases/toy_rep_d5: 4 detectors, 5 edges, 16 shots
+Connected to device: xilinx_u280_gen3x16_xdma_base_1
+Loading bitstream: build/qec_decoder.xclbin
+Running the decoder kernel...
+Kernel time: 98.437 us for 16 shots (6.15231 us/shot, includes kernel launch)
+Max growth iterations: 2
+Total work: 1144 inner-loop iterations (11.6216 per us; compare with the clock rate)
+Invalid corrections: 0, cap hits: 0
+Shots that differ from golden: 0 / 16
+PASS: FPGA output vs golden

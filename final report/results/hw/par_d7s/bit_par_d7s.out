@@ -1,0 +1,291 @@
+Option Map File Used: '/fpga/Xilinx/Vitis/2023.1/data/vitis/vpp/optMap.xml'
+
+****** v++ v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: /users/sohamb1/qec_runs/par_d7s/_x/reports/par_d7s
+	Log files: /users/sohamb1/qec_runs/par_d7s/_x/logs/par_d7s
+Running Dispatch Server on port: 35529
+INFO: [v++ 60-1548] Creating build summary session with primary output /users/sohamb1/qec_runs/par_d7s/build/par_d7s.xo.compile_summary, at Mon Dec  7 02:28:05 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/users/sohamb1/qec_runs/par_d7s/_x/reports/par_d7s/v++_compile_par_d7s_guidance.html', at Mon Dec  7 02:28:05 2026
+INFO: [v++ 60-895]   Target platform: /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2023.1
+INFO: [v++ 60-585] Compiling for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+INFO: [v++ 60-242] Creating kernel: 'par_decoder'
+INFO: [v++ 60-1616] Creating a HLS clock using kernel_frequency option: 250 MHz
+
+===>The following messages were generated while  performing high-level synthesis for kernel: par_decoder Log file: /users/sohamb1/qec_runs/par_d7s/_x/par_d7s/par_decoder/vitis_hls.log :
+INFO: [v++ 204-61] Pipelining loop 'rd'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'rd'
+INFO: [v++ 204-61] Pipelining loop 'wr'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'wr'
+INFO: [v++ 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [v++ 200-789] **** Estimated Fmax: 229.62 MHz
+INFO: [v++ 60-594] Finished kernel compilation
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /users/sohamb1/qec_runs/par_d7s/_x/reports/par_d7s/system_estimate_par_d7s.xtxt
+INFO: [v++ 60-586] Created build/par_d7s.xo
+INFO: [v++ 60-2343] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run the following command. 
+    vitis_analyzer /users/sohamb1/qec_runs/par_d7s/build/par_d7s.xo.compile_summary 
+INFO: [v++ 60-791] Total elapsed time: 1h 41m 41s
+INFO: [v++ 60-1653] Closing dispatch client.
+=== link started Mon Dec  7 04:09:53 AM MST 2026 with 8 jobs
+Option Map File Used: '/fpga/Xilinx/Vitis/2023.1/data/vitis/vpp/optMap.xml'
+
+****** v++ v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /users/sohamb1/qec_runs/par_d7s/_x/reports/link
+	Log files: /users/sohamb1/qec_runs/par_d7s/_x/logs/link
+Running Dispatch Server on port: 37445
+INFO: [v++ 60-1548] Creating build summary session with primary output /users/sohamb1/qec_runs/par_d7s/build/par_d7s.xclbin.link_summary, at Mon Dec  7 04:10:06 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/users/sohamb1/qec_runs/par_d7s/_x/reports/link/v++_link_par_d7s_guidance.html', at Mon Dec  7 04:10:06 2026
+INFO: [v++ 60-895]   Target platform: /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2023.1
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [04:10:18] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /users/sohamb1/qec_runs/par_d7s/build/par_d7s.xo --xpfm /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --target hw --output_dir /users/sohamb1/qec_runs/par_d7s/_x/link/int --temp_dir /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d7s/_x/link/run_link
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /users/sohamb1/qec_runs/par_d7s/build/par_d7s.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [04:10:28] build_xd_ip_db started: /fpga/Xilinx/Vitis/2023.1/bin/build_xd_ip_db -ip_search 0  -sds-pf /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/hw.hpfm -clkid 0 -ip /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/iprepo/xilinx_com_hls_par_decoder_1_0,par_decoder -o /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [04:10:33] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 505.219 ; gain = 0.000 ; free physical = 19669 ; free virtual = 45345
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [04:10:33] cfgen started: /fpga/Xilinx/Vitis/2023.1/bin/cfgen  -dpa_mem_offload false -dmclkid 0 -r /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: par_decoder, num: 1  {par_decoder_1}
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.dets to HBM[0]
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.out to HBM[0]
+INFO: [SYSTEM_LINK 82-37] [04:10:41] cfgen finished successfully
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 505.219 ; gain = 0.000 ; free physical = 19562 ; free virtual = 45348
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [04:10:41] cf2bd started: /fpga/Xilinx/Vitis/2023.1/bin/cf2bd  --linux --trace_buffer 1024 --input_file /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.xsd --temp_dir /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link --output_dir /users/sohamb1/qec_runs/par_d7s/_x/link/int --target_bd ulp.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd ulp.bd -dn dr -dp /users/sohamb1/qec_runs/par_d7s/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [04:10:45] cf2bd finished successfully
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 505.219 ; gain = 0.000 ; free physical = 19496 ; free virtual = 45334
+INFO: [v++ 60-1441] [04:10:45] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:28 . Memory (MB): peak = 605.820 ; gain = 0.000 ; free physical = 20682 ; free virtual = 45424
+INFO: [v++ 60-1443] [04:10:45] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /users/sohamb1/qec_runs/par_d7s/_x/link/int/sdsl.dat -rtd /users/sohamb1/qec_runs/par_d7s/_x/link/int/cf2sw.rtd -nofilter /users/sohamb1/qec_runs/par_d7s/_x/link/int/cf2sw_full.rtd -xclbin /users/sohamb1/qec_runs/par_d7s/_x/link/int/xclbin_orig.xml -o /users/sohamb1/qec_runs/par_d7s/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d7s/_x/link/run_link
+INFO: [v++ 60-1441] [04:10:51] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 605.820 ; gain = 0.000 ; free physical = 20603 ; free virtual = 45430
+INFO: [v++ 60-1443] [04:10:51] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d7s/_x/link/run_link
+INFO: [v++ 60-1441] [04:10:52] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.85 . Memory (MB): peak = 605.820 ; gain = 0.000 ; free physical = 20518 ; free virtual = 45357
+INFO: [v++ 60-1443] [04:10:52] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 250 --remote_ip_cache /users/sohamb1/qec_runs/par_d7s/.ipcache --output_dir /users/sohamb1/qec_runs/par_d7s/_x/link/int --log_dir /users/sohamb1/qec_runs/par_d7s/_x/logs/link --report_dir /users/sohamb1/qec_runs/par_d7s/_x/reports/link --config /users/sohamb1/qec_runs/par_d7s/_x/link/int/vplConfig.ini -k /users/sohamb1/qec_runs/par_d7s/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /users/sohamb1/qec_runs/par_d7s/_x/link --no-info --iprepo /users/sohamb1/qec_runs/par_d7s/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0 --messageDb /users/sohamb1/qec_runs/par_d7s/_x/link/run_link/vpl.pb /users/sohamb1/qec_runs/par_d7s/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /users/sohamb1/qec_runs/par_d7s/_x/link/run_link
+
+****** vpl v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/users/sohamb1/qec_runs/par_d7s/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2023.1
+INFO: [VPL 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+INFO: [VPL 60-1032] Extracting hardware platform to /users/sohamb1/qec_runs/par_d7s/_x/link/vivado/vpl/.local/hw_platform
+[04:11:14] Run vpl: Step create_project: Started
+Creating Vivado project.
+[04:11:21] Run vpl: Step create_project: Completed
+[04:11:21] Run vpl: Step create_bd: Started
+[04:12:07] Run vpl: Step create_bd: Completed
+[04:12:07] Run vpl: Step update_bd: Started
+[04:12:08] Run vpl: Step update_bd: Completed
+[04:12:08] Run vpl: Step generate_target: Started
+[04:13:13] Run vpl: Step generate_target: Completed
+[04:13:13] Run vpl: Step config_hw_runs: Started
+[04:13:59] Run vpl: Step config_hw_runs: Completed
+[04:13:59] Run vpl: Step synth: Started
+[04:14:29] Block-level synthesis in progress, 0 of 137 jobs complete, 8 jobs running.
+[04:15:00] Block-level synthesis in progress, 0 of 137 jobs complete, 8 jobs running.
+[04:15:30] Block-level synthesis in progress, 0 of 137 jobs complete, 8 jobs running.
+[04:16:01] Block-level synthesis in progress, 7 of 137 jobs complete, 1 job running.
+[04:16:31] Block-level synthesis in progress, 9 of 137 jobs complete, 6 jobs running.
+[04:17:01] Block-level synthesis in progress, 9 of 137 jobs complete, 8 jobs running.
+[04:17:32] Block-level synthesis in progress, 11 of 137 jobs complete, 6 jobs running.
+[04:18:02] Block-level synthesis in progress, 15 of 137 jobs complete, 6 jobs running.
+[04:18:32] Block-level synthesis in progress, 15 of 137 jobs complete, 8 jobs running.
+[04:19:02] Block-level synthesis in progress, 15 of 137 jobs complete, 8 jobs running.
+[04:19:33] Block-level synthesis in progress, 19 of 137 jobs complete, 7 jobs running.
+[04:20:03] Block-level synthesis in progress, 26 of 137 jobs complete, 5 jobs running.
+[04:20:33] Block-level synthesis in progress, 26 of 137 jobs complete, 8 jobs running.
+[04:21:04] Block-level synthesis in progress, 26 of 137 jobs complete, 8 jobs running.
+[04:21:34] Block-level synthesis in progress, 31 of 137 jobs complete, 3 jobs running.
+[04:22:04] Block-level synthesis in progress, 33 of 137 jobs complete, 8 jobs running.
+[04:22:35] Block-level synthesis in progress, 33 of 137 jobs complete, 8 jobs running.
+[04:23:05] Block-level synthesis in progress, 38 of 137 jobs complete, 3 jobs running.
+[04:23:35] Block-level synthesis in progress, 40 of 137 jobs complete, 8 jobs running.
+[04:24:06] Block-level synthesis in progress, 40 of 137 jobs complete, 8 jobs running.
+[04:24:36] Block-level synthesis in progress, 41 of 137 jobs complete, 7 jobs running.
+[04:25:06] Block-level synthesis in progress, 47 of 137 jobs complete, 6 jobs running.
+[04:25:36] Block-level synthesis in progress, 48 of 137 jobs complete, 7 jobs running.
+[04:26:07] Block-level synthesis in progress, 49 of 137 jobs complete, 7 jobs running.
+[04:26:37] Block-level synthesis in progress, 53 of 137 jobs complete, 4 jobs running.
+[04:27:07] Block-level synthesis in progress, 59 of 137 jobs complete, 3 jobs running.
+[04:27:38] Block-level synthesis in progress, 65 of 137 jobs complete, 2 jobs running.
+[04:28:08] Block-level synthesis in progress, 71 of 137 jobs complete, 2 jobs running.
+[04:28:38] Block-level synthesis in progress, 75 of 137 jobs complete, 4 jobs running.
+[04:29:09] Block-level synthesis in progress, 77 of 137 jobs complete, 7 jobs running.
+[04:29:39] Block-level synthesis in progress, 77 of 137 jobs complete, 8 jobs running.
+[04:30:10] Block-level synthesis in progress, 79 of 137 jobs complete, 6 jobs running.
+[04:30:40] Block-level synthesis in progress, 83 of 137 jobs complete, 4 jobs running.
+[04:31:10] Block-level synthesis in progress, 86 of 137 jobs complete, 5 jobs running.
+[04:31:41] Block-level synthesis in progress, 87 of 137 jobs complete, 7 jobs running.
+[04:32:11] Block-level synthesis in progress, 90 of 137 jobs complete, 6 jobs running.
+[04:32:42] Block-level synthesis in progress, 92 of 137 jobs complete, 6 jobs running.
+[04:33:12] Block-level synthesis in progress, 92 of 137 jobs complete, 8 jobs running.
+[04:33:42] Block-level synthesis in progress, 94 of 137 jobs complete, 6 jobs running.
+[04:34:13] Block-level synthesis in progress, 97 of 137 jobs complete, 5 jobs running.
+[04:34:43] Block-level synthesis in progress, 102 of 137 jobs complete, 5 jobs running.
+[04:35:14] Block-level synthesis in progress, 109 of 137 jobs complete, 3 jobs running.
+[04:35:44] Block-level synthesis in progress, 116 of 137 jobs complete, 3 jobs running.
+[04:36:14] Block-level synthesis in progress, 123 of 137 jobs complete, 3 jobs running.
+[04:36:45] Block-level synthesis in progress, 123 of 137 jobs complete, 8 jobs running.
+[04:37:16] Block-level synthesis in progress, 123 of 137 jobs complete, 8 jobs running.
+[04:37:46] Block-level synthesis in progress, 129 of 137 jobs complete, 2 jobs running.
+[04:38:16] Block-level synthesis in progress, 135 of 137 jobs complete, 2 jobs running.
+[04:38:47] Block-level synthesis in progress, 135 of 137 jobs complete, 2 jobs running.
+[04:39:17] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:39:47] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:40:18] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:40:48] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:41:18] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:41:49] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:42:19] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:42:49] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:43:20] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:43:50] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:44:20] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:44:51] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:45:21] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:45:51] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:46:22] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:46:52] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:47:22] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:47:53] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:48:23] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:48:53] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:49:24] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:49:54] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:50:24] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:50:55] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:51:25] Block-level synthesis in progress, 136 of 137 jobs complete, 1 job running.
+[04:51:55] Block-level synthesis in progress, 137 of 137 jobs complete, 0 jobs running.
+[04:52:26] Top-level synthesis in progress.
+[04:52:56] Top-level synthesis in progress.
+[04:53:25] Run vpl: Step synth: Completed
+[04:53:25] Run vpl: Step impl: Started
+[05:02:01] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 51m 07s 
+
+[05:02:01] Starting logic optimization..
+[05:03:02] Phase 1 Retarget
+[05:03:32] Phase 2 Constant propagation
+[05:03:32] Phase 3 Sweep
+[05:04:02] Phase 4 BUFG optimization
+[05:04:02] Phase 5 Shift Register Optimization
+[05:04:02] Phase 6 Post Processing Netlist
+[05:05:03] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 03m 01s 
+
+[05:05:03] Starting logic placement..
+[05:05:33] Phase 1 Placer Initialization
+[05:05:33] Phase 1.1 Placer Initialization Netlist Sorting
+[05:07:34] Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+[05:08:35] Phase 1.3 Build Placer Netlist Model
+[05:10:37] Phase 1.4 Constrain Clocks/Macros
+[05:10:37] Phase 2 Global Placement
+[05:10:37] Phase 2.1 Floorplanning
+[05:11:37] Phase 2.1.1 Partition Driven Placement
+[05:11:37] Phase 2.1.1.1 PBP: Partition Driven Placement
+[05:13:39] Phase 2.1.1.2 PBP: Clock Region Placement
+[05:14:09] Phase 2.1.1.3 PBP: Compute Congestion
+[05:14:09] Phase 2.1.1.4 PBP: UpdateTiming
+[05:14:39] Phase 2.1.1.5 PBP: Add part constraints
+[05:14:39] Phase 2.2 Physical Synthesis After Floorplan
+[05:15:10] Phase 2.3 Update Timing before SLR Path Opt
+[05:15:10] Phase 2.4 Post-Processing in Floorplanning
+[05:15:10] Phase 2.5 Global Placement Core
+[05:26:19] Phase 2.5.1 UpdateTiming Before Physical Synthesis
+[05:26:50] Phase 2.5.2 Physical Synthesis In Placer
+[05:30:23] Phase 3 Detail Placement
+[05:30:53] Phase 3.1 Commit Multi Column Macros
+[05:30:53] Phase 3.2 Commit Most Macros & LUTRAMs
+[05:32:24] Phase 3.3 Small Shape DP
+[05:32:24] Phase 3.3.1 Small Shape Clustering
+[05:32:55] Phase 3.3.2 Flow Legalize Slice Clusters
+[05:32:55] Phase 3.3.3 Slice Area Swap
+[05:32:55] Phase 3.3.3.1 Slice Area Swap Initial
+[05:36:58] Phase 3.4 Place Remaining
+[05:36:58] Phase 3.5 Re-assign LUT pins
+[05:37:29] Phase 3.6 Pipeline Register Optimization
+[05:37:29] Phase 3.7 Fast Optimization
+[05:39:31] Phase 4 Post Placement Optimization and Clean-Up
+[05:39:31] Phase 4.1 Post Commit Optimization
+[05:40:32] Phase 4.1.1 Post Placement Optimization
+[05:41:02] Phase 4.1.1.1 BUFG Insertion
+[05:41:02] Phase 1 Physical Synthesis Initialization
+[05:41:32] Phase 4.1.1.2 BUFG Replication
+[05:41:32] Phase 4.1.1.3 Post Placement Timing Optimization
+[05:48:38] Phase 4.1.1.4 Replication
+[05:49:39] Phase 4.2 Post Placement Cleanup
+[05:49:39] Phase 4.3 Placer Reporting
+[05:49:39] Phase 4.3.1 Print Estimated Congestion
+[05:50:10] Phase 4.4 Final Placement Cleanup
+[06:00:18] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 00h 55m 15s 
+
+[06:00:18] Starting logic routing..
+[06:00:49] Phase 1 Build RT Design
+[06:02:51] Phase 2 Router Initialization
+[06:03:21] Phase 2.1 Fix Topology Constraints
+[06:03:21] Phase 2.2 Pre Route Cleanup
+[06:03:52] Phase 2.3 Global Clock Net Routing
+[06:04:22] Phase 2.4 Update Timing
+[06:06:54] Phase 2.5 Update Timing for Bus Skew
+[06:06:54] Phase 2.5.1 Update Timing
+[06:08:26] Phase 3 Initial Routing
+[06:08:26] Phase 3.1 Global Routing
+[06:10:27] Phase 3.2 Update Timing
+[06:12:59] Phase 3.3 Update Timing
+[06:16:03] Phase 3.4 Update Timing
+[06:18:35] Phase 3.5 Update Timing
+[06:21:38] Phase 3.6 Update Timing
+[06:23:40] Phase 4 Post-Route Event Processing
+[06:25:40] Run vpl: Step impl: Failed
+[06:25:41] Run vpl: FINISHED. Run Status: impl ERROR
+
+===>The following messages were generated while processing /users/sohamb1/qec_runs/par_d7s/_x/link/vivado/vpl/prj/prj.runs/impl_1 :
+ERROR: [VPL 35-3] Design is not routable as its global congestion level is 7.
+Resolution: Run report_route_status to get a full summary of the design's routing, as it is likely that the design has not been routed at all. To find the areas of the congestion, use the route congestion Metrics in the Device View and check the logfile for the Congestion Report.
+
+===>The following messages were generated while  creating FPGA bitstream. Log file: /users/sohamb1/qec_runs/par_d7s/_x/link/vivado/vpl/runme.log :
+ERROR: [VPL 12-13638] Failed runs(s) : 'impl_1'
+ERROR: [VPL 60-773] In '/users/sohamb1/qec_runs/par_d7s/_x/link/vivado/vpl/vivado.log', caught Tcl error:  ERROR: [Common 17-39] 'wait_on_runs' failed due to earlier errors.
+WARNING: [VPL 60-732] Link warning: No monitor points found for BD automation.
+ERROR: [VPL 60-704] Integration error, Failed to complete hardware generation. The run name is 'impl_1'. An error stack with function names and arguments may be available in the 'vivado.log'.
+ERROR: [VPL 60-1328] Vpl run 'vpl' failed
+ERROR: [VPL 60-806] Failed to finish platform linker
+INFO: [v++ 60-1442] [06:25:42] Run run_link: Step vpl: Failed
+Time (s): cpu = 00:01:17 ; elapsed = 02:14:50 . Memory (MB): peak = 605.820 ; gain = 0.000 ; free physical = 14817 ; free virtual = 66413
+ERROR: [v++ 60-661] v++ link run 'run_link' failed
+ERROR: [v++ 60-626] Kernel link failed to complete
+ERROR: [v++ 60-703] Failed to finish linking
+INFO: [v++ 60-1653] Closing dispatch client.

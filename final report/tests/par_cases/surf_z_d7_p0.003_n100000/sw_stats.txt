@@ -1,0 +1,7 @@
+shots=100000
+nontrivial_shots=99935
+decode_ms=2574.32
+us_per_shot=25.7432
+max_grow_iters=21
+invalid=0
+cap_hits=0

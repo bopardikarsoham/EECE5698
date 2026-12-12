@@ -1,0 +1,6 @@
+cases/surf_z_d5_p0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 2.63, flood steps 6.01 per shot
+state-machine cycles per shot: mean 46.72, p99 168, p99.9 251, max 471
+at 250.0 MHz: mean 0.1869 us, p99.9 1.0040 us per shot (decode latency)
+wall time 23320.3 us for the run: 0.2332 us per shot (throughput, includes launch and I/O)
+PASS

@@ -1,0 +1,13 @@
+CPU vs FPGA comparison used in the final talk and report (December 2026).
+CPU: Apple M3 laptop, one core. Surface code memory-Z, p = 0.003, 100,000 shots per case.
+
+My decoder on the CPU (final v9c source, build/sw/kernel_tb --time --per-shot), us per shot:
+  d=3 0.328 | d=5 1.957 (p99.9 19.5) | d=7 7.331 (p99.9 50.1) | d=11 49.2 (p99.9 ~178)
+PyMatching 2 decode_batch, us per shot: d=5 0.805 | d=7 2.623   (one call per shot: 2.807, 4.742)
+PyMatching d=11 (results/cpu_latency_d3-11.csv): 12.455 us per shot = 1.13 us per round
+
+FPGA (U280), us per shot, wall time including kernel launch and I/O:
+  v9c (one worker): d=5 1.860 | d=7 5.303
+  parallel (worker per node): d=5 0.233 (p99.9 1.004 from cycle counts) | d=7 1.941
+  parallel, d=11 window of 2 rounds: 0.7348 per decode = 0.367 per round
+Note: results/cpu_baseline_m3.txt (15 us at d=11) predates the final uf_fast.h edits.

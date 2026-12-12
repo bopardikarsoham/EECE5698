@@ -1,0 +1,325 @@
+=== link default started Mon Dec  7 07:30:41 PM MST 2026
+Option Map File Used: '/fpga/Xilinx/Vitis/2023.1/data/vitis/vpp/optMap.xml'
+
+****** v++ v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /data/d11r2/L_default/_x/reports/link
+	Log files: /data/d11r2/L_default/_x/logs/link
+Running Dispatch Server on port: 33563
+INFO: [v++ 60-1548] Creating build summary session with primary output /data/d11r2/L_default/d11r2.xclbin.link_summary, at Mon Dec  7 19:30:53 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/data/d11r2/L_default/_x/reports/link/v++_link_d11r2_guidance.html', at Mon Dec  7 19:30:53 2026
+INFO: [v++ 60-895]   Target platform: /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2023.1
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [19:31:00] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /data/d11r2/L_default/d11r2.xo --xpfm /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --target hw --output_dir /data/d11r2/L_default/_x/link/int --temp_dir /data/d11r2/L_default/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /data/d11r2/L_default/d11r2.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /data/d11r2/L_default/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [19:31:05] build_xd_ip_db started: /fpga/Xilinx/Vitis/2023.1/bin/build_xd_ip_db -ip_search 0  -sds-pf /data/d11r2/L_default/_x/link/sys_link/hw.hpfm -clkid 0 -ip /data/d11r2/L_default/_x/link/sys_link/iprepo/xilinx_com_hls_par_decoder_1_0,par_decoder -o /data/d11r2/L_default/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [19:31:12] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 458.969 ; gain = 0.000 ; free physical = 32790 ; free virtual = 121669
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /data/d11r2/L_default/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [19:31:12] cfgen started: /fpga/Xilinx/Vitis/2023.1/bin/cfgen  -dpa_mem_offload false -dmclkid 0 -r /data/d11r2/L_default/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /data/d11r2/L_default/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: par_decoder, num: 1  {par_decoder_1}
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.dets to HBM[0]
+INFO: [CFGEN 83-2226] Inferring mapping for argument par_decoder_1.out to HBM[0]
+INFO: [SYSTEM_LINK 82-37] [19:31:21] cfgen finished successfully
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 458.969 ; gain = 0.000 ; free physical = 32792 ; free virtual = 121671
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [19:31:21] cf2bd started: /fpga/Xilinx/Vitis/2023.1/bin/cf2bd  --linux --trace_buffer 1024 --input_file /data/d11r2/L_default/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /data/d11r2/L_default/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /data/d11r2/L_default/_x/link/sys_link/_sysl/.xsd --temp_dir /data/d11r2/L_default/_x/link/sys_link --output_dir /data/d11r2/L_default/_x/link/int --target_bd ulp.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /data/d11r2/L_default/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /data/d11r2/L_default/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd ulp.bd -dn dr -dp /data/d11r2/L_default/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [19:31:25] cf2bd finished successfully
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 458.969 ; gain = 0.000 ; free physical = 32793 ; free virtual = 121679
+INFO: [v++ 60-1441] [19:31:25] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 33386 ; free virtual = 121737
+INFO: [v++ 60-1443] [19:31:25] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /data/d11r2/L_default/_x/link/int/sdsl.dat -rtd /data/d11r2/L_default/_x/link/int/cf2sw.rtd -nofilter /data/d11r2/L_default/_x/link/int/cf2sw_full.rtd -xclbin /data/d11r2/L_default/_x/link/int/xclbin_orig.xml -o /data/d11r2/L_default/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [v++ 60-1441] [19:31:31] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 33986 ; free virtual = 121807
+INFO: [v++ 60-1443] [19:31:31] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [v++ 60-1441] [19:31:31] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.63 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 33935 ; free virtual = 121756
+INFO: [v++ 60-1443] [19:31:31] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /opt/xilinx/platforms/xilinx_u280_gen3x16_xdma_1_202211_1/xilinx_u280_gen3x16_xdma_1_202211_1.xpfm --kernel_frequency 250 --remote_ip_cache /data/d11r2/L_default/.ipcache --output_dir /data/d11r2/L_default/_x/link/int --log_dir /data/d11r2/L_default/_x/logs/link --report_dir /data/d11r2/L_default/_x/reports/link --config /data/d11r2/L_default/_x/link/int/vplConfig.ini -k /data/d11r2/L_default/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /data/d11r2/L_default/_x/link --no-info --iprepo /data/d11r2/L_default/_x/link/int/xo/ip_repo/xilinx_com_hls_par_decoder_1_0 --messageDb /data/d11r2/L_default/_x/link/run_link/vpl.pb /data/d11r2/L_default/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+
+****** vpl v2023.1 (64-bit)
+  **** SW Build 3860322 on 2023-05-04-06:32:48
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/data/d11r2/L_default/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2023.1
+INFO: [VPL 60-423]   Target device: xilinx_u280_gen3x16_xdma_1_202211_1
+INFO: [VPL 60-1032] Extracting hardware platform to /data/d11r2/L_default/_x/link/vivado/vpl/.local/hw_platform
+[19:31:43] Run vpl: Step create_project: Started
+Creating Vivado project.
+[19:31:50] Run vpl: Step create_project: Completed
+[19:31:50] Run vpl: Step create_bd: Started
+[19:32:21] Run vpl: Step create_bd: Completed
+[19:32:21] Run vpl: Step update_bd: Started
+[19:32:21] Run vpl: Step update_bd: Completed
+[19:32:21] Run vpl: Step generate_target: Started
+[19:33:20] Run vpl: Step generate_target: Completed
+[19:33:20] Run vpl: Step config_hw_runs: Started
+[19:33:22] Run vpl: Step config_hw_runs: Completed
+[19:33:22] Run vpl: Step synth: Started
+[19:33:53] Block-level synthesis in progress, 0 of 3 jobs complete, 2 jobs running.
+[19:34:23] Block-level synthesis in progress, 0 of 3 jobs complete, 2 jobs running.
+[19:34:53] Block-level synthesis in progress, 1 of 3 jobs complete, 1 job running.
+[19:35:23] Block-level synthesis in progress, 1 of 3 jobs complete, 2 jobs running.
+[19:35:53] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:36:23] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:36:54] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:37:24] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:37:54] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:38:24] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:38:54] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:39:24] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:39:54] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:40:24] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:40:54] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:41:24] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:41:55] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:42:25] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:42:55] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:43:25] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:43:55] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:44:25] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:44:55] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:45:25] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:45:55] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:46:26] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:46:56] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:47:26] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:47:56] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:48:26] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:48:56] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:49:26] Block-level synthesis in progress, 2 of 3 jobs complete, 1 job running.
+[19:49:56] Top-level synthesis in progress.
+[19:50:26] Top-level synthesis in progress.
+[19:50:58] Run vpl: Step synth: Completed
+[19:50:58] Run vpl: Step impl: Started
+[19:59:31] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 27m 57s 
+
+[19:59:31] Starting logic optimization..
+[20:00:01] Phase 1 Retarget
+[20:00:31] Phase 2 Constant propagation
+[20:00:31] Phase 3 Sweep
+[20:01:31] Phase 4 BUFG optimization
+[20:01:31] Phase 5 Shift Register Optimization
+[20:01:31] Phase 6 Post Processing Netlist
+[20:02:32] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 03m 00s 
+
+[20:02:32] Starting logic placement..
+[20:03:02] Phase 1 Placer Initialization
+[20:03:02] Phase 1.1 Placer Initialization Netlist Sorting
+[20:06:33] Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+[20:07:03] Phase 1.3 Build Placer Netlist Model
+[20:09:03] Phase 1.4 Constrain Clocks/Macros
+[20:09:03] Phase 2 Global Placement
+[20:09:03] Phase 2.1 Floorplanning
+[20:10:04] Phase 2.1.1 Partition Driven Placement
+[20:10:04] Phase 2.1.1.1 PBP: Partition Driven Placement
+[20:10:34] Phase 2.1.1.2 PBP: Clock Region Placement
+[20:11:35] Phase 2.1.1.3 PBP: Compute Congestion
+[20:12:05] Phase 2.1.1.4 PBP: UpdateTiming
+[20:12:05] Phase 2.1.1.5 PBP: Add part constraints
+[20:12:35] Phase 2.2 Physical Synthesis After Floorplan
+[20:13:05] Phase 2.3 Update Timing before SLR Path Opt
+[20:13:05] Phase 2.4 Post-Processing in Floorplanning
+[20:13:05] Phase 2.5 Global Placement Core
+[20:26:42] Phase 2.5.1 UpdateTiming Before Physical Synthesis
+[20:26:42] Phase 2.5.2 Physical Synthesis In Placer
+[20:29:13] Phase 3 Detail Placement
+[20:29:13] Phase 3.1 Commit Multi Column Macros
+[20:29:13] Phase 3.2 Commit Most Macros & LUTRAMs
+[20:30:44] Phase 3.3 Small Shape DP
+[20:30:44] Phase 3.3.1 Small Shape Clustering
+[20:31:14] Phase 3.3.2 Flow Legalize Slice Clusters
+[20:31:14] Phase 3.3.3 Slice Area Swap
+[20:31:14] Phase 3.3.3.1 Slice Area Swap Initial
+[20:32:45] Phase 3.4 Place Remaining
+[20:32:45] Phase 3.5 Re-assign LUT pins
+[20:33:15] Phase 3.6 Pipeline Register Optimization
+[20:33:15] Phase 3.7 Fast Optimization
+[20:34:16] Phase 4 Post Placement Optimization and Clean-Up
+[20:34:16] Phase 4.1 Post Commit Optimization
+[20:35:46] Phase 4.1.1 Post Placement Optimization
+[20:35:46] Phase 4.1.1.1 BUFG Insertion
+[20:35:46] Phase 1 Physical Synthesis Initialization
+[20:36:47] Phase 4.1.1.2 BUFG Replication
+[20:36:47] Phase 4.1.1.3 Post Placement Timing Optimization
+[20:41:19] Phase 4.1.1.4 Replication
+[20:42:19] Phase 4.2 Post Placement Cleanup
+[20:42:19] Phase 4.3 Placer Reporting
+[20:42:19] Phase 4.3.1 Print Estimated Congestion
+[20:42:50] Phase 4.4 Final Placement Cleanup
+[20:45:21] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 00h 42m 49s 
+
+[20:45:21] Starting logic routing..
+[20:45:51] Phase 1 Build RT Design
+[20:47:22] Phase 2 Router Initialization
+[20:47:22] Phase 2.1 Fix Topology Constraints
+[20:47:22] Phase 2.2 Pre Route Cleanup
+[20:47:52] Phase 2.3 Global Clock Net Routing
+[20:48:22] Phase 2.4 Update Timing
+[20:49:53] Phase 2.5 Update Timing for Bus Skew
+[20:49:53] Phase 2.5.1 Update Timing
+[20:50:23] Phase 3 Initial Routing
+[20:50:23] Phase 3.1 Global Routing
+[20:52:24] Phase 4 Rip-up And Reroute
+[20:52:24] Phase 4.1 Global Iteration 0
+[20:57:57] Phase 4.2 Global Iteration 1
+[20:59:27] Phase 4.3 Global Iteration 2
+[21:00:58] Phase 4.4 Global Iteration 3
+[21:02:59] Phase 4.5 Global Iteration 4
+[21:05:00] Phase 4.6 Global Iteration 5
+[21:07:01] Phase 4.7 Global Iteration 6
+[21:10:32] Phase 4.8 Global Iteration 7
+[21:13:03] Phase 4.9 Global Iteration 8
+[21:16:05] Phase 4.10 Global Iteration 9
+[21:19:06] Phase 5 Delay and Skew Optimization
+[21:19:06] Phase 5.1 Delay CleanUp
+[21:19:06] Phase 5.1.1 Update Timing
+[21:19:36] Phase 5.1.2 Update Timing
+[21:20:06] Phase 5.1.3 Update Timing
+[21:20:37] Phase 5.2 Clock Skew Optimization
+[21:21:07] Phase 6 Post Hold Fix
+[21:21:07] Phase 6.1 Hold Fix Iter
+[21:21:07] Phase 6.1.1 Update Timing
+[21:21:37] Phase 7 Leaf Clock Prog Delay Opt
+[21:23:08] Phase 7.1 Delay CleanUp
+[21:23:08] Phase 7.1.1 Update Timing
+[21:23:38] Phase 7.1.2 Update Timing
+[21:24:08] Phase 7.2 Hold Fix Iter
+[21:24:08] Phase 7.2.1 Update Timing
+[21:25:39] Phase 8 Route finalize
+[21:25:39] Phase 9 Verifying routed nets
+[21:26:09] Phase 10 Depositing Routes
+[21:26:39] Phase 11 Resolve XTalk
+[21:26:39] Phase 12 Post Router Timing
+[21:26:39] Finished 5th of 6 tasks (FPGA routing). Elapsed time: 00h 41m 18s 
+
+[21:26:39] Starting bitstream generation..
+[21:26:39] Phase 13 Post-Route Event Processing
+[21:36:13] Creating bitmap...
+[21:49:50] Writing bitstream ./level0_i_ulp_my_rm_partial.bit...
+[21:49:50] Finished 6th of 6 tasks (FPGA bitstream generation). Elapsed time: 00h 23m 10s 
+Check VPL, containing 12 checks, has run: 0 errors, 2 advisory violations
+ADVISORY: [AUTO-FREQ-SCALING-08] For clock clk_kernel_00_unbuffered_net, the auto scaled frequency 251.3 MHz exceeds the original specified frequency. The compiler will select the original specified frequency of 250.0 MHz.
+ADVISORY: [AUTO-FREQ-SCALING-08] For clock hbm_aclk, the auto scaled frequency 464.2 MHz exceeds the original specified frequency. The compiler will select the original specified frequency of 450.0 MHz.
+[21:50:36] Run vpl: Step impl: Completed
+[21:50:37] Run vpl: FINISHED. Run Status: impl Complete!
+INFO: [v++ 60-1441] [21:50:37] Run run_link: Step vpl: Completed
+Time (s): cpu = 00:00:55 ; elapsed = 02:19:06 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 77031 ; free virtual = 148693
+INFO: [v++ 60-1443] [21:50:37] Run run_link: Step rtdgen: Started
+INFO: [v++ 60-1453] Command Line: rtdgen
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_01' (clock ID '1') is being mapped to clock name 'KERNEL_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_00' (clock ID '0') is being mapped to clock name 'DATA_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'hbm_aclk' (clock ID '') is being mapped to clock name 'hbm_aclk' in the xclbin
+INFO: [v++ 60-1230] The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): System (SYSTEM) clock: hbm_aclk = 450, Kernel (KERNEL) clock: ulp_ucs/aclk_kernel_01 = 500, Kernel (DATA) clock: ulp_ucs/aclk_kernel_00 = 250
+INFO: [v++ 60-1453] Command Line: cf2sw -a /data/d11r2/L_default/_x/link/int/address_map.xml -sdsl /data/d11r2/L_default/_x/link/int/sdsl.dat -xclbin /data/d11r2/L_default/_x/link/int/xclbin_orig.xml -rtd /data/d11r2/L_default/_x/link/int/d11r2.rtd -o /data/d11r2/L_default/_x/link/int/d11r2.xml
+INFO: [v++ 60-1652] Cf2sw returned exit code: 0
+INFO: [v++ 60-1441] [21:50:42] Run run_link: Step rtdgen: Completed
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 77044 ; free virtual = 148706
+INFO: [v++ 60-1443] [21:50:42] Run run_link: Step xclbinutil: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --add-section BITSTREAM:RAW:/data/d11r2/L_default/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/data/d11r2/L_default/_x/link/int/d11r2.rtd --append-section :JSON:/data/d11r2/L_default/_x/link/int/appendSection.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/data/d11r2/L_default/_x/link/int/d11r2_xml.rtd --add-section BUILD_METADATA:JSON:/data/d11r2/L_default/_x/link/int/d11r2_build.rtd --add-section EMBEDDED_METADATA:RAW:/data/d11r2/L_default/_x/link/int/d11r2.xml --add-section SYSTEM_METADATA:RAW:/data/d11r2/L_default/_x/link/int/systemDiagramModelSlrBaseAddress.json --key-value SYS:PlatformVBNV:xilinx_u280_gen3x16_xdma_1_202211_1 --output /data/d11r2/L_default/d11r2.xclbin
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+XRT Build Version: 2.15.225 (2023.1)
+       Build Date: 2023-05-03 10:13:19
+          Hash ID: adf27adb3cfadc6e4c41d6db814159f1329b24f3
+Creating a default 'in-memory' xclbin image.
+
+Section: 'BITSTREAM'(0) was successfully added.
+Size   : 52461386 bytes
+Format : RAW
+File   : '/data/d11r2/L_default/_x/link/int/partial.bit'
+
+Section: 'MEM_TOPOLOGY'(6) was successfully added.
+Format : JSON
+File   : 'mem_topology'
+
+Section: 'IP_LAYOUT'(8) was successfully added.
+Format : JSON
+File   : 'ip_layout'
+
+Section: 'CONNECTIVITY'(7) was successfully added.
+Format : JSON
+File   : 'connectivity'
+
+Section: 'CLOCK_FREQ_TOPOLOGY'(11) was successfully added.
+Size   : 410 bytes
+Format : JSON
+File   : '/data/d11r2/L_default/_x/link/int/d11r2_xml.rtd'
+
+Section: 'BUILD_METADATA'(14) was successfully added.
+Size   : 2125 bytes
+Format : JSON
+File   : '/data/d11r2/L_default/_x/link/int/d11r2_build.rtd'
+
+Section: 'EMBEDDED_METADATA'(2) was successfully added.
+Size   : 1400180 bytes
+Format : RAW
+File   : '/data/d11r2/L_default/_x/link/int/d11r2.xml'
+
+Section: 'SYSTEM_METADATA'(22) was successfully added.
+Size   : 24857 bytes
+Format : RAW
+File   : '/data/d11r2/L_default/_x/link/int/systemDiagramModelSlrBaseAddress.json'
+
+Section: 'PARTITION_METADATA'(20) was successfully appended to.
+Format : JSON
+File   : 'partition_metadata'
+
+Section: 'IP_LAYOUT'(8) was successfully appended to.
+Format : JSON
+File   : 'ip_layout'
+Successfully wrote (53916703 bytes) to the output file: /data/d11r2/L_default/d11r2.xclbin
+Leaving xclbinutil.
+INFO: [v++ 60-1441] [21:50:42] Run run_link: Step xclbinutil: Completed
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.14 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 76985 ; free virtual = 148698
+INFO: [v++ 60-1443] [21:50:42] Run run_link: Step xclbinutilinfo: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --quiet --force --info /data/d11r2/L_default/d11r2.xclbin.info --input /data/d11r2/L_default/d11r2.xclbin
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [v++ 60-1441] [21:50:43] Run run_link: Step xclbinutilinfo: Completed
+Time (s): cpu = 00:00:00.43 ; elapsed = 00:00:00.49 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 76985 ; free virtual = 148699
+INFO: [v++ 60-1443] [21:50:43] Run run_link: Step generate_sc_driver: Started
+INFO: [v++ 60-1453] Command Line: 
+INFO: [v++ 60-1454] Run Directory: /data/d11r2/L_default/_x/link/run_link
+INFO: [v++ 60-1441] [21:50:43] Run run_link: Step generate_sc_driver: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 529.926 ; gain = 0.000 ; free physical = 76985 ; free virtual = 148699
+Check POST-VPL, containing 1 checks, has run: 0 errors
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /data/d11r2/L_default/_x/reports/link/system_estimate_d11r2.xtxt
+INFO: [v++ 60-586] Created /data/d11r2/L_default/d11r2.ltx
+INFO: [v++ 60-586] Created d11r2.xclbin
+INFO: [v++ 60-1307] Run completed. Additional information can be found in:
+	Guidance: /data/d11r2/L_default/_x/reports/link/v++_link_d11r2_guidance.html
+	Timing Report: /data/d11r2/L_default/_x/reports/link/imp/impl_1_hw_bb_locked_timing_summary_routed.rpt
+	Vivado Log: /data/d11r2/L_default/_x/logs/link/vivado.log
+	Steps Log File: /data/d11r2/L_default/_x/logs/link/link.steps.log
+
+INFO: [v++ 60-2343] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run the following command. 
+    vitis_analyzer /data/d11r2/L_default/d11r2.xclbin.link_summary 
+INFO: [v++ 60-791] Total elapsed time: 2h 20m 0s
+INFO: [v++ 60-1653] Closing dispatch client.
+built d11r2.xclbin
+=== link ended Mon Dec  7 09:50:53 PM MST 2026

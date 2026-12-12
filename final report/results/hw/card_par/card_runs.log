@@ -1,0 +1,84 @@
+=== par_d3 on surf_z_d3_p0.01_n100000 at 300 MHz
+cases/surf_z_d3_p0.01_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 1.65, flood steps 3.77 per shot
+state-machine cycles per shot: mean 27.74, p99 93, p99.9 119, max 191
+at 300.0 MHz: mean 0.0925 us, p99.9 0.3967 us per shot (decode latency)
+wall time 12119.5 us for the run: 0.1212 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d3b on surf_z_d3_p0.01_n100000 at 346.5 MHz
+cases/surf_z_d3_p0.01_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 1.65, flood steps 3.77 per shot
+state-machine cycles per shot: mean 30.21, p99 98, p99.9 126, max 199
+at 346.5 MHz: mean 0.0872 us, p99.9 0.3636 us per shot (decode latency)
+wall time 11272.4 us for the run: 0.1127 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5 on surf_z_d5_p0.003_n100000 at 213.7 MHz
+cases/surf_z_d5_p0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 2.63, flood steps 6.01 per shot
+state-machine cycles per shot: mean 43.17, p99 159, p99.9 239, max 454
+at 213.7 MHz: mean 0.2020 us, p99.9 1.1184 us per shot (decode latency)
+wall time 26046.3 us for the run: 0.2605 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5c250 on surf_z_d5_p0.003_n100000 at 250 MHz
+cases/surf_z_d5_p0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 2.63, flood steps 6.01 per shot
+state-machine cycles per shot: mean 46.72, p99 168, p99.9 251, max 471
+at 250.0 MHz: mean 0.1869 us, p99.9 1.0040 us per shot (decode latency)
+wall time 23320.3 us for the run: 0.2332 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5c250 on surf_z_d5_p0.001_w0.003_n100000
+cases/surf_z_d5_p0.001_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 0.99, flood steps 2.10 per shot
+state-machine cycles per shot: mean 17.94, p99 84, p99.9 149, max 342
+at 250.0 MHz: mean 0.0718 us, p99.9 0.5960 us per shot (decode latency)
+wall time 11800.0 us for the run: 0.1180 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5c250 on surf_z_d5_p0.005_w0.003_n100000
+cases/surf_z_d5_p0.005_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 3.96, flood steps 9.72 per shot
+state-machine cycles per shot: mean 73.49, p99 232, p99.9 324, max 527
+at 250.0 MHz: mean 0.2940 us, p99.9 1.2960 us per shot (decode latency)
+wall time 34014.7 us for the run: 0.3401 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5c250 on surf_z_d5_p0.01_w0.003_n100000
+cases/surf_z_d5_p0.01_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 6.31, flood steps 18.07 per shot
+state-machine cycles per shot: mean 134.84, p99 344, p99.9 439, max 623
+at 250.0 MHz: mean 0.5394 us, p99.9 1.7560 us per shot (decode latency)
+wall time 58558.5 us for the run: 0.5856 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d5c250 on surf_z_d5_p0.003_n1000000_s6001
+cases/surf_z_d5_p0.003_n1000000_s6001: 1000000 shots, 0 mismatches, 0 not OK
+growth iterations 2.63, flood steps 6.01 per shot
+state-machine cycles per shot: mean 46.69, p99 168, p99.9 252, max 502
+at 250.0 MHz: mean 0.1868 us, p99.9 1.0080 us per shot (decode latency)
+wall time 232334.6 us for the run: 0.2323 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d3p003 on surf_z_d3_p0.003_n100000
+cases/surf_z_d3_p0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 0.56, flood steps 1.21 per shot
+state-machine cycles per shot: mean 10.94, p99 61, p99.9 90, max 137
+at 300.0 MHz: mean 0.0365 us, p99.9 0.3000 us per shot (decode latency)
+wall time 6517.6 us for the run: 0.0652 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d3p003 on surf_z_d3_p0.001_w0.003_n100000
+cases/surf_z_d3_p0.001_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 0.19, flood steps 0.41 per shot
+state-machine cycles per shot: mean 4.44, p99 33, p99.9 60, max 101
+at 300.0 MHz: mean 0.0148 us, p99.9 0.2000 us per shot (decode latency)
+wall time 4354.2 us for the run: 0.0435 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d3p003 on surf_z_d3_p0.005_w0.003_n100000
+cases/surf_z_d3_p0.005_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 0.89, flood steps 1.96 per shot
+state-machine cycles per shot: mean 16.81, p99 75, p99.9 107, max 191
+at 300.0 MHz: mean 0.0560 us, p99.9 0.3567 us per shot (decode latency)
+wall time 8470.7 us for the run: 0.0847 us per shot (throughput, includes launch and I/O)
+PASS
+=== par_d3p003 on surf_z_d3_p0.01_w0.003_n100000
+cases/surf_z_d3_p0.01_w0.003_n100000: 100000 shots, 0 mismatches, 0 not OK
+growth iterations 1.62, flood steps 3.74 per shot
+state-machine cycles per shot: mean 29.90, p99 100, p99.9 134, max 199
+at 300.0 MHz: mean 0.0997 us, p99.9 0.4467 us per shot (decode latency)
+wall time 12837.9 us for the run: 0.1284 us per shot (throughput, includes launch and I/O)
+PASS
