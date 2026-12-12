@@ -535,22 +535,22 @@ decided what to try.
 
 ## 11. References
 
-[1] A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation," *Phys. Rev. A* 86, 032324 (2012).
-[2] B. M. Terhal, "Quantum error correction for quantum memories," *Rev. Mod. Phys.* 87, 307 (2015).
-[3] F. Battistel et al., "Real-time decoding for fault-tolerant quantum computing: progress, challenges and outlook," *Nano Futures* 7, 032003 (2023), arXiv:2303.00054.
-[4] L. Skoric, D. E. Browne, K. M. Barnes, N. I. Gillespie, E. T. Campbell, "Parallel window decoding enables scalable fault tolerant quantum computation," *Nature Communications* 14, 7040 (2023).
-[5] N. Delfosse, N. H. Nickerson, "Almost-linear time decoding algorithm for topological codes," *Quantum* 5, 595 (2021), arXiv:1709.06218.
-[6] S. Huang, M. Newman, K. R. Brown, "Fault-tolerant weighted union-find decoding on the toric code," *Phys. Rev. A* 102, 012419 (2020).
-[7] O. Higgott, "PyMatching: A Python package for decoding quantum codes with minimum-weight perfect matching," arXiv:2105.13082 (2021).
-[8] O. Higgott, C. Gidney, "Sparse blossom: correcting a million errors per core second with minimum-weight matching," *Quantum* 9, 1600 (2025), arXiv:2303.15933.
-[9] C. Gidney, "Stim: A fast stabilizer circuit simulator," *Quantum* 5, 497 (2021), arXiv:2103.02202.
-[10] P. Das et al., "AFS: Accurate, fast, and scalable error-decoding for fault-tolerant quantum computers," *HPCA* (2022), pp. 259–273.
-[11] N. Liyanage, Y. Wu, A. Deters, L. Zhong, "Scalable quantum error correction for surface codes using FPGA," *IEEE QCE* (2023), pp. 916–927.
-[12] N. Liyanage, Y. Wu, S. Tagare, L. Zhong, "FPGA-based distributed union-find decoder for surface codes," *IEEE Trans. Quantum Eng.* 5 (2024).
-[13] B. Barber et al., "A real-time, scalable, fast and resource-efficient decoder for a quantum computer," *Nature Electronics* 8, 84 (2025).
-[14] Y. Wu, N. Liyanage, L. Zhong, "Micro Blossom: Accelerated minimum-weight perfect matching decoding for quantum error correction," *ASPLOS* (2025), pp. 639–654.
+[1] A. G. Fowler, M. Mariantoni, J. M. Martinis, and A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation," *Phys. Rev. A*, vol. 86, Art. no. 032324, 2012.
+[2] B. M. Terhal, "Quantum error correction for quantum memories," *Rev. Mod. Phys.*, vol. 87, pp. 307–346, 2015.
+[3] F. Battistel *et al.*, "Real-time decoding for fault-tolerant quantum computing: Progress, challenges and outlook," *Nano Futures*, vol. 7, Art. no. 032003, 2023.
+[4] L. Skoric, D. E. Browne, K. M. Barnes, N. I. Gillespie, and E. T. Campbell, "Parallel window decoding enables scalable fault tolerant quantum computation," *Nature Commun.*, vol. 14, Art. no. 7040, 2023.
+[5] N. Delfosse and N. H. Nickerson, "Almost-linear time decoding algorithm for topological codes," *Quantum*, vol. 5, Art. no. 595, 2021.
+[6] S. Huang, M. Newman, and K. R. Brown, "Fault-tolerant weighted union-find decoding on the toric code," *Phys. Rev. A*, vol. 102, Art. no. 012419, 2020.
+[7] O. Higgott, "PyMatching: A Python package for decoding quantum codes with minimum-weight perfect matching," *ACM Trans. Quantum Comput.*, vol. 3, no. 3, Art. no. 16, 2022.
+[8] O. Higgott and C. Gidney, "Sparse blossom: Correcting a million errors per core second with minimum-weight matching," *Quantum*, vol. 9, Art. no. 1600, 2025.
+[9] C. Gidney, "Stim: A fast stabilizer circuit simulator," *Quantum*, vol. 5, Art. no. 497, 2021.
+[10] P. Das *et al.*, "AFS: Accurate, fast, and scalable error-decoding for fault-tolerant quantum computers," in *Proc. IEEE Int. Symp. High-Performance Comput. Archit. (HPCA)*, 2022, pp. 259–273.
+[11] N. Liyanage, Y. Wu, A. Deters, and L. Zhong, "Scalable quantum error correction for surface codes using FPGA," in *Proc. IEEE Int. Conf. Quantum Comput. Eng. (QCE)*, 2023, pp. 916–927.
+[12] N. Liyanage, Y. Wu, S. Tagare, and L. Zhong, "FPGA-based distributed union-find decoder for surface codes," *IEEE Trans. Quantum Eng.*, vol. 5, 2024.
+[13] B. Barber *et al.*, "A real-time, scalable, fast and resource-efficient decoder for a quantum computer," *Nature Electron.*, vol. 8, p. 84, 2025.
+[14] Y. Wu, N. Liyanage, and L. Zhong, "Micro Blossom: Accelerated minimum-weight perfect matching decoding for quantum error correction," in *Proc. ACM Int. Conf. Archit. Support Program. Lang. Oper. Syst. (ASPLOS)*, 2025, pp. 639–654.
 [15] AMD, *Vitis High-Level Synthesis User Guide* (UG1399), v2023.1. [Online]. Available: https://docs.amd.com/r/2023.1-English/ug1399-vitis-hls (accessed Dec. 7, 2026).
 [16] Open Cloud Testbed (OCT), hosted on CloudLab. [Online]. Available: https://www.cloudlab.us (accessed Dec. 7, 2026).
-[17] O. Higgott et al., *PyMatching* (software), v2.4. [Online]. Available: https://github.com/oscarhiggott/PyMatching (accessed Dec. 12, 2026).
+[17] O. Higgott *et al.*, *PyMatching* (software), v2.4. [Online]. Available: https://github.com/oscarhiggott/PyMatching (accessed Dec. 12, 2026).
 [18] C. Gidney, *Stim* (software), v1.16. [Online]. Available: https://github.com/quantumlib/Stim (accessed Dec. 12, 2026).
 [19] AMD, *XRT: Xilinx Runtime documentation*. [Online]. Available: https://xilinx.github.io/XRT/ (accessed Dec. 12, 2026).
