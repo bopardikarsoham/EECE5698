@@ -80,7 +80,42 @@ The sequential design runs this loop over lists of defects and edges; the parall
 gives every node and edge its own small circuit, so a whole growth step, merge or peel
 level happens in one or a few clock cycles for the whole graph at once.
 
-### 2.3 What runs in hardware and what in software
+### 2.3 What exactly is parallel in the parallel design, and what it buys
+
+The sequential design is one engine that walks through the work item by item, like one
+clerk going down a list. The parallel design builds a small circuit for every node
+(check) and every edge of the decoding graph and lets all of them act in the same clock
+cycle, like every cell of a spreadsheet updating at once. Each circuit only talks to its
+direct neighbours over wires. Stage by stage:
+
+| Stage | Sequential v9c: one engine | Parallel: one unit per node and edge | Parallel cost |
+|---|---|---|---|
+| Grow | Visits every boundary edge of every odd cluster, 12 edges per clock | Every edge unit checks whether an end belongs to an odd cluster and grows its own counter, all at once | 1 step per growth round, however many clusters there are |
+| Merge (which cluster is each node in?) | Union-find data structure: find and union one edge at a time, following pointers in on-chip RAM | Every node keeps a cluster label and copies the smallest label among its neighbours across fully grown edges, so labels flood through each cluster | Steps = the widest cluster's diameter, all clusters at once |
+| Parity (is a cluster still odd?) | Counted at each cluster's root | Passed up a spanning forest along the wires, one level per step | Steps = forest depth |
+| Peel (which edges to flip) | A search queue, node by node (the largest stage, 25% of v9c's cycles, section 4.2) | Every node at the same depth of the forest decides at once | Steps = forest depth |
+
+**What it buys** (p = 0.003, measured on the card):
+
+| d | v9c, cycles per shot (incl. I/O, 300 MHz) | Parallel, steps per shot (decoder only) | Time per round, v9c → parallel |
+|---|---|---|---|
+| 3 | 126 | 10.9 | 0.14 → 0.012 µs |
+| 5 | 558 | 46.7 | 0.37 → 0.037 µs |
+| 7 | 1,591 | 94.5 | 0.76 → ≤ 0.28 µs (incl. I/O; 2–3 clocks per step at 133 MHz) |
+
+- **Speed:** about 10× at d = 3 and 5. The sequential engine's work grows with the number
+  of defects and edges it must visit, about d³; the parallel design's steps grow only
+  with the size of the largest cluster, about d².
+- **Worst case:** a shot with many errors makes the sequential engine visit more items,
+  but in the parallel design all clusters grow at the same time, so the slowest shots
+  stay short: at d = 5 the slowest 1 in 1,000 shots takes 0.20 µs per round against
+  2.19 µs for v9c. This matters most, because a late answer stalls the quantum computer.
+- **Cost:** the hardware grows with the graph (about 68 LUTs per edge), the graph is
+  wired in so each bitstream serves one code, and the few signals that still reach every
+  unit (the central state machine's controls, "is any cluster still odd?") are long
+  chip-wide wires that limited the clock and, at d = 7, the routing (section 5).
+
+### 2.4 What runs in hardware and what in software
 
 | Step | Where | What |
 |---|---|---|
@@ -93,7 +128,7 @@ Only the decoder is in hardware: it is the part that must keep up with the 1 µs
 worst case included. Simulation, golden outputs and checking run once per case and have
 no deadline, so they stay in software.
 
-### 2.4 Baselines
+### 2.5 Baselines
 
 | Baseline | What it is | Used for |
 |---|---|---|
