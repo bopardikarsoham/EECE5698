@@ -104,6 +104,8 @@ def fig_latency_d():
     ax.annotate("1 µs per round budget", (3, 1.0), xytext=(0, 4), textcoords="offset points",
                 fontsize=9, color=INK2)
     ax.set_yscale("log")
+    ax.set_yticks([0.01, 0.1, 1])
+    ax.set_yticklabels(["0.01", "0.1", "1"])
     ax.set_xticks([3, 5, 7, 9, 11, 13, 15, 17])
     ax.set_xlabel("code distance d")
     ax.set_ylabel("mean µs per round")

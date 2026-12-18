@@ -1,14 +1,15 @@
 # Bopardikar: Union-Find Quantum Error Decoder on the Alveo U280 (Final Report)
 
 EECE 5698, Soham Bopardikar. The report is [`Bopardikar_Final_Report.md`](Bopardikar_Final_Report.md); the slides are
-`Bopardikar_Final_Presentation.pptx`.
+`Bopardikar_Final_Presentation.pptx`. `Bopardikar_Preliminary_Report.md` is the earlier
+version of the report, before the section on HLS optimizations was added.
 
 Two union-find surface-code decoders written in C++ for Vitis HLS, run on an AMD Alveo
 U280: a sequential decoder (v9c, code distance d = 3 to 17) and a parallel decoder with
 one unit per node and edge (d = 3, 5, 7, and d = 11 decoded 2 rounds at a time). Every
 card run matched the C++ reference decoder bit for bit.
 
-**Status: done.** Section 7 of the report lists what I would do with more time.
+**Status: done.** Section 8 of the report lists what I would do with more time.
 
 ## How to run
 
@@ -42,9 +43,8 @@ All commands run from this folder.
 - **Output.** The card writes one predicted logical flip per shot (plus per-stage
   counters for v9c and a step count per shot for the parallel design). The host compares
   every prediction with the golden output and prints `PASS` only if all of them match.
-- **Bitstreams** (`.xclbin`, about 50 MB each, too large for the repository): the
-  repository's `final` release,
-  https://github.com/bopardikarsoham/EECE5698/releases/tag/final
+- **Bitstreams** (`.xclbin`, about 50 MB each): the `bitstreams/` subfolder of this folder,
+  https://github.com/bopardikarsoham/EECE5698/tree/final-report/final%20report/bitstreams
   (`v9c_bit.xclbin` sequential d ≤ 11, `v9c_big.xclbin` sequential d ≤ 17,
   `par_d3p003.xclbin`, `par_d5c250.xclbin`, `opt_d7.xclbin` and `d11r2.xclbin` parallel).
   They can also be rebuilt with the commands below.
