@@ -4,8 +4,8 @@ EECE 5698, Soham Bopardikar.
 
 **GitHub repository:** https://github.com/bopardikarsoham/EECE5698 (branch `final-report`,
 folder `final report/`). All code, inputs, golden outputs, reports and results are there;
-the bitstreams are attached to the repository's `final` release:
-https://github.com/bopardikarsoham/EECE5698/releases/tag/final. Step-by-step commands are in
+the bitstreams are in the folder's `bitstreams/` subfolder:
+https://github.com/bopardikarsoham/EECE5698/tree/final-report/final%20report/bitstreams. Step-by-step commands are in
 the folder's `README.md`.
 
 **Slides:** `Bopardikar_Final_Presentation.pptx` in the same folder,
@@ -16,7 +16,7 @@ future work; its backup slides hold the d = 7 build story, accuracy and the comp
 with published decoders. All numbers in the slides come from this report.
 
 **Status: done.** Both designs run on the U280 and every planned result is in this report.
-What remains this term is the demo; section 7 lists what I would do with more time.
+The demo was held on December 18; section 8 lists what I would do with more time.
 
 ## 1. The problem
 
@@ -52,7 +52,7 @@ operation, d rounds, Z-memory experiments.
 **Sequential decoder (v9c, `src/uf_fast.h`, `src/kernel/qec_decoder.cpp`).** One engine
 walks the clusters, handling a defect's edges 12 at a time. The graph is **loaded at run
 time**, so one bitstream decodes every d up to 17 and any noise model. It went through
-nine versions (section 4.2); the final one, v9c, keeps the graph and all per-node and
+nine versions (sections 4.2 and 5.1); the final one, v9c, keeps the graph and all per-node and
 per-edge state in on-chip RAM, splits the edge frontier into 12 banks so 12 lanes write
 in parallel, and returns per-stage loop counters with every prediction, so the time on
 the card can be broken down by stage.
@@ -120,7 +120,7 @@ direct neighbours over wires. Stage by stage:
 - **Cost:** the hardware grows with the graph (about 68 LUTs per edge), the graph is
   wired in so each bitstream serves one code, and the few signals that still reach every
   unit (the central state machine's controls, "is any cluster still odd?") are long
-  chip-wide wires that limited the clock and, at d = 7, the routing (section 5).
+  chip-wide wires that limited the clock and, at d = 7, the routing (section 6).
 
 ### 2.4 What runs in hardware and what in software
 
@@ -214,7 +214,7 @@ graph it must hold (208 blocks for d ≤ 11, 691 for d ≤ 17), and the larger m
 it its clock (300 → 223.8 MHz). The parallel decoder is **LUT-bound**: its state lives
 in registers and its graph is wires, so BRAM stays at 2–4 blocks (only the input and
 output buffers) while LUTs grow with the number of edges: about 135 per edge at d = 3,
-105 at d = 5, and 68 at d = 7 after the rework of section 5 (68 again for the d = 11
+105 at d = 5, and 68 at d = 7 after the rework of section 6 (68 again for the d = 11
 window: 61,616 LUTs for 910 edges).
 
 ![Figure 1](figures/fig_resources.png)
@@ -398,9 +398,110 @@ For a fixed code the parallel design is better on both axes of Figure 4: faster 
 smaller at every d, so v9c is not on the Pareto front for speed and area. What v9c buys
 is flexibility: one bitstream serves every code size and noise model, which matters while
 the hardware and noise are still changing. The optimizations behind both designs are
-listed in section 4.2 (sequential, v1 to v9c) and section 5 (parallel).
+listed in section 5.
 
-## 5. What limits each design
+## 5. HLS optimizations: what worked and what did not
+
+Besides restructuring the algorithm, both designs depend on HLS directives, memory
+choices and build settings. Each change below was checked bit-exact against the golden
+outputs before it was kept. Cycle and II figures for v1 to v9c come from HLS synthesis
+and C/RTL co-simulation (`results/hw/synth_v7_v9/`); everything else is routed or
+measured on the card.
+
+### 5.1 Sequential decoder (v9c)
+
+**What worked:**
+
+- **`PIPELINE II=1` on every inner loop** (growth, frontier scan, merges, compaction,
+  cleanup). v5 brought the last three slow loops to II = 1 (19.0 → 13.4 µs per shot at
+  d = 11, p = 0.001).
+- **`DEPENDENCE inter false`, only where provably safe.** HLS assumes that two writes to
+  the same array may collide and lengthens the II. For example, the growth step writes
+  `support[e]` for distinct edges, because every edge enters the frontier at most once.
+  In v9c the same directive on the growth step's append-only lists, with two edges taken
+  per step, brought that loop from II = 2 to 1.
+- **Restructuring read-modify-write recurrences** so they pipeline. Cluster compaction
+  became two passes: one writes owner positions, the second only reads them.
+- **Fixed edge slots with `ARRAY_PARTITION dim=2 complete`.** Every detector's edges sit in
+  12 fixed slots, each its own memory, so all 12 are read in one clock (12 lanes).
+- **Banked frontier (`ARRAY_PARTITION cyclic`).** The frontier list is split into 12
+  banks, one memory each, so each bank gets exactly one write per step at a position fixed
+  in hardware. This took the frontier loop from **II = 12 to II = 1**, the largest single
+  gain between v8 and v9c.
+- **Replicated state in true dual-port RAM (`BIND_STORAGE type=ram_t2p`).** The state the
+  12 lanes read (support, parent, active) is kept in 6 copies, each with 2 ports, giving
+  12 read ports. Every write updates all copies.
+- **Burst I/O through the `m_axi` ports.** Shots are read and results written 64 at a time,
+  and detector bits are unpacked one per cycle (v4: 20.8 → 19.0 µs per shot).
+- **Breaking a long combinational chain.** v9 had a 12-deep chain of compares on a value
+  carried between iterations of an II = 1 loop: 13.7 ns estimated, which fails 300 MHz.
+  Computing the minimum as a tree within the step (v9c) brought it back to 2.85 ns.
+- **Clock target.** v9c built at 350 MHz closed at 348.5 MHz (`v++` lowered it by 0.4%),
+  6.87 µs per shot instead of 7.47 µs at 300 MHz: 8% faster, less than the 14% the clock
+  alone would give, because the tighter target deepened some pipelines. 400 MHz was out of
+  reach: the lane design's critical path stays at about 2.85 ns whatever the target.
+
+**What did not work:**
+
+- **Lanes without banking (v7, v8).** Reading 12 edge slots at once with 6 replicated RAMs
+  still left the frontier loop at II = 12, because the 12 lanes appended to one list at
+  positions known only at run time, so HLS serialized the writes. v8 took 14% *more*
+  co-simulation cycles than v6 and doubled the LUT estimate. Banking (above) fixed it.
+- **The peeling search stays at II = 6** (down from 8 by precomputing each node's grown-edge
+  mask and inlining the helper). The rest is a true dependence: a node queued in one step
+  can be taken off the queue in the next. No directive removes it; it needs several trees
+  peeled at once (section 6).
+
+### 5.2 Memory: BRAM, URAM or registers
+
+| Design | Where the state lives | Why |
+|---|---|---|
+| Sequential v9c | **BRAM**: 208 blocks (11.4%) for d ≤ 11, 691 (38.0%) for d ≤ 17; HLS placed one small array in 1 URAM | The graph is loaded at run time, so it needs real memory sized for the largest code. The 12 lanes need many independent ports, which small 36 Kb BRAMs give (6 copies × 2 ports); the 288 Kb URAM blocks have fewer, wider ports and would waste most of their capacity on these small replicated arrays |
+| Parallel | **Registers**: every node's label, parity and growth state is fully partitioned into flip-flops (`ARRAY_PARTITION complete` with `UNROLL`); only 2–6 BRAM, for I/O buffers | Every node and edge must be read and written in the same clock, which only registers allow. 41,529 flip-flops at d = 7 (1.7% of the chip) |
+
+**URAM was not explored deliberately**, and it is the main untried option. The d ≤ 17
+sequential build is where it would matter: its larger BRAM arrays dropped the clock from
+300 to 223.8 MHz (section 6). The large single-port arrays, such as the graph's edge
+table, could move to URAM (`BIND_STORAGE type=ram_2p impl=uram`), leaving BRAM for the
+replicated lane state; whether this recovers the clock is untested.
+
+### 5.3 Parallel decoder
+
+**What worked:**
+
+- **`ARRAY_PARTITION complete` and `UNROLL`** on all per-node and per-edge arrays and
+  loops: the generated graph becomes one circuit per node and edge.
+- **`INLINE off` on 16 slice modules** (`gen_par_graph.py --modules --chunks 16`). With
+  everything inlined into one function, HLS ran out of memory at 79 GB on d = 7. Keeping
+  16 slices as separate modules cut it to 24 GB, and HLS finished.
+- **Registering one global OR** ("did any node join this forest level?"). At d = 5 every
+  failing path ran through it. One extra cycle per forest raised the routed clock from
+  213.7 to 250 MHz (d = 3: 300 → 346.5 MHz).
+- **Removing chip-wide logic instead of fighting it in placement.** Unit-step growth
+  (`-DPAR_UNIT`) removes the global minimum over all edges, and narrow labels (`--narrow`,
+  9 bits instead of 16 at d = 7) shrink every comparator. Together they cut the d = 7 HLS
+  estimate from 841,222 to 477,475 LUTs and let it route (section 6).
+- **Lowering the clock target.** At d = 5 routing failed at a 300 MHz target, and at 275 MHz
+  `v++` lowered the clock to 250.6 MHz; a 250 MHz target met timing. The d = 11 window met
+  its 250 MHz target.
+
+**What did not work:**
+
+- **Pipelining the state machine at II = 1 for large graphs.** At d = 7 the II = 1
+  schedule did not converge in HLS, so the final designs use `-DPAR_NOPIPE`, which takes
+  2–3 clocks per step. This, with the 133.4 MHz clock, is why d = 7 is only 2.7× faster
+  than v9c instead of about 10×.
+- **Vivado placement strategies for d = 7** (the SSI "spread logic" implementation
+  strategies). The first d = 7 design used 16% of the LUTs, but the tools packed it into one die
+  at 61% and routing failed (congestion level 7) under every strategy. All logic sat in
+  one flattened state machine, so spreading could not split it. Only the design changes
+  above fixed it.
+- **A 3-round d = 11 window**: routing failed under both link strategies tried.
+- **HLS estimates as a guide**: routed LUTs were 2.3–4.5× lower than estimated, and clocks
+  were off in both directions (d = 7: 228.6 MHz estimated, 133.4 MHz routed), so every
+  decision above was checked on a routed build.
+
+## 6. What limits each design
 
 1. **Sequential: one dependence in the peeling search** (25% of cycles, II = 6), and
    per-shot work that grows as d³. Further speed needs several trees peeled at once.
@@ -431,7 +532,7 @@ listed in section 4.2 (sequential, v1 to v9c) and section 5 (parallel).
    estimated (d = 7: 477,475 estimated, 105,926 routed), and the routed clocks differed from
    the estimates in both directions (d = 7: 228.6 MHz estimated, 133.4 MHz routed).
 
-## 6. Lessons learned
+## 7. Lessons learned
 
 - **What worked:** checking every answer against a reference at every stage (g++, HLS
   simulation, card) caught bugs early, so the card runs had no surprises in correctness;
@@ -453,7 +554,7 @@ listed in section 4.2 (sequential, v1 to v9c) and section 5 (parallel).
     up to 79 GB of memory before the design was split; in total about 110 build-hours
     are logged for about 8 minutes of decoding on the card.
 
-## 7. Conclusions and future work
+## 8. Conclusions and future work
 
 - Two union-find surface-code decoders run on the U280 and match their references bit
   for bit: the sequential one on about 1.9 million shots for d = 3 to 17, the parallel
@@ -475,15 +576,17 @@ listed in section 4.2 (sequential, v1 to v9c) and section 5 (parallel).
 - Union-find costs 8–26% more logical errors than exact matching.
 
 **Rest of the term.** The project is complete: both designs and all results are in the
-repository. What remains is the demo with Prof. Leeser (December 14–18).
+repository, and the demo with Prof. Leeser was held on December 18 (all three final
+bitstreams run live on a U280 in the Open Cloud Testbed).
 
 **With more time.** Joining the d = 11 windows over long runs with a buffer region [4] and
 measuring the accuracy cost; a per-node module instantiated in a loop instead of generated straight-
 line code, so HLS can build d ≥ 11; a tiled parallel design for d = 17; several shots in
-flight for throughput; and an on-chip sequential unit next to the parallel one to reach
+flight for throughput; URAM for the large arrays of the d ≤ 17 sequential build, to
+recover its clock (section 5.2); and an on-chip sequential unit next to the parallel one to reach
 MWPM accuracy without a CPU, as Micro Blossom does with an ARM core.
 
-## 8. Inputs, outputs and how to run
+## 9. Inputs, outputs and how to run
 
 **Repository:** https://github.com/bopardikarsoham/EECE5698, branch `final-report`,
 folder `final report/`. The folder's `README.md` has the exact commands for every step;
@@ -513,12 +616,12 @@ for v9c and a cycle count per shot for the parallel design). The host prints `PA
 if every prediction equals the golden output, then the time per shot and, for the
 parallel design, the mean, p99, p99.9 and maximum cycles per shot.
 
-**Bitstreams** (about 50 MB each, not in the repository): release `final`,
-https://github.com/bopardikarsoham/EECE5698/releases/tag/final (`v9c_bit.xclbin`,
+**Bitstreams** (about 50 MB each): folder `final report/bitstreams/`,
+https://github.com/bopardikarsoham/EECE5698/tree/final-report/final%20report/bitstreams (`v9c_bit.xclbin`,
 `v9c_big.xclbin`, `par_d3p003.xclbin`, `par_d5c250.xclbin`, `opt_d7.xclbin`,
 `d11r2.xclbin`).
 
-## 9. Where the code and data come from
+## 10. Where the code and data come from
 
 All decoder, kernel, host, testbench and analysis code was written for this project.
 External tools and libraries, unmodified: Stim [9, 18], PyMatching [7, 8, 17], NumPy and
@@ -527,13 +630,13 @@ native-API pattern), and the U280 platform `xilinx_u280_gen3x16_xdma_1_202211_1`
 All input data are simulated with Stim. The hardware is the Open Cloud Testbed's U280 [16].
 All figures are my own plots of my own measurements.
 
-## 10. Use of AI
+## 11. Use of AI
 
 I used Claude in the final project. It helped me with setup, debugging, explaining
 concepts and checking my work. I planned the designs, wrote the observations, and
 decided what to try.
 
-## 11. References
+## 12. References
 
 [1] A. G. Fowler, M. Mariantoni, J. M. Martinis, and A. N. Cleland, "Surface codes: Towards practical large-scale quantum computation," *Phys. Rev. A*, vol. 86, Art. no. 032324, 2012.
 [2] B. M. Terhal, "Quantum error correction for quantum memories," *Rev. Mod. Phys.*, vol. 87, pp. 307–346, 2015.
